@@ -31,14 +31,16 @@ const niveaux = [
       rel="stylesheet"
     />
   </head>
-  <body class="grain overflow-x-hidden">
+  <body class="overflow-x-hidden">
 
     <!-- Logo centré : bascule en perspective au scroll -->
     <header class="logo-wrap fixed top-0 inset-x-0 z-50 flex justify-center pt-5 pointer-events-none mix-blend-difference text-paper">
-      <a href="#" class="logo pointer-events-auto leading-none text-center" aria-label="Kagu, accueil">
-        <span class="block font-jp font-bold text-2xl">家具</span>
-        <span class="block font-serif font-light text-xl -mt-1">kagu</span>
-      </a>
+      <span class="logo-mask">
+        <a href="#" class="logo pointer-events-auto leading-none text-center" aria-label="Kagu, accueil">
+          <span class="block font-jp font-bold text-2xl">家具</span>
+          <span class="block font-serif font-light text-xl -mt-1">kagu</span>
+        </a>
+      </span>
     </header>
 
     <!-- Menu : une commode, chaque lien est un tiroir -->
@@ -252,8 +254,8 @@ const niveaux = [
         if (show === !logoHidden) return;
         logoHidden = !show;
         gsap.to(logo, show
-          ? { rotateX: 0, y: 0, duration: 0.9, ease: "expo.out" }
-          : { rotateX: -110, y: -10, duration: 0.6, ease: "power3.in" });
+          ? { yPercent: 0, rotateX: 0, duration: 0.8, ease: "expo.out" }
+          : { yPercent: -115, rotateX: 18, duration: 0.55, ease: "power3.in" });
       };
       ScrollTrigger.create({
         start: 0, end: "max",
