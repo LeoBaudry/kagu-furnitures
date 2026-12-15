@@ -1,25 +1,27 @@
 ---
 import '../styles/global.css';
 
+const split = (s: string) => [...s];
+
+const intro =
+  "Pour ses dix ans, Kagu cache ses secrets dans un tansu, le meuble japonais aux tiroirs dérobés. Vous avez une heure pour l'ouvrir.";
+
+const fleurs = [
+  // src, classes de position, déplacement vertical (vh), rotation
+  { src: 'fleur.png',       cls: 'left-[-20%] top-[22%] w-[44vw] md:left-[-3%] md:top-[30%] md:w-[16vw]',  y: 70,  r: -12 },
+  { src: 'fleur-lys.png',   cls: 'right-[-18%] top-[30%] w-[46vw] md:right-[6%] md:top-[8%] md:w-[13vw]',  y: 110, r: 18 },
+  { src: 'lys-1.png',       cls: 'left-[4%] bottom-[-8%] w-[34vw] md:left-[24%] md:bottom-[-14%] md:w-[11vw]', y: 140, r: 6 },
+  { src: 'lys-2.png',       cls: 'right-[2%] bottom-[-20%] w-[30vw] md:right-[22%] md:bottom-[-26%] md:w-[10vw]', y: 180, r: -8 },
+  { src: 'fleur-pavot.png', cls: 'hidden md:block right-[-4%] bottom-[10%] md:w-[15vw]',                  y: 90,  r: 10 },
+];
+
 const niveaux = [
-  {
-    id: 'facile',
-    nom: 'Débutant',
-    animal: 'Le rat',
-    texte: "Premiers tiroirs, premiers secrets. Idéal pour découvrir l'esprit du tansu en famille ou entre amis.",
-  },
-  {
-    id: 'moyen',
-    nom: 'Confirmé',
-    animal: 'Le héron',
-    texte: "Des mécanismes plus fins et des indices cachés dans le bois. Pour celles et ceux qui ont déjà goûté à l'escape game.",
-  },
-  {
-    id: 'difficile',
-    nom: 'Expert',
-    animal: 'Le renard',
-    texte: "Le tansu ne se livre qu'aux plus rusés. Peu d'indices, beaucoup de patience, aucun droit à l'erreur.",
-  },
+  { id: 'facile', nom: 'Débutant', animal: 'Le rat',
+    texte: "Premiers tiroirs, premiers secrets. Idéal pour découvrir l'esprit du tansu en famille ou entre amis." },
+  { id: 'moyen', nom: 'Confirmé', animal: 'Le héron',
+    texte: "Des mécanismes plus fins et des indices cachés dans le bois. Pour celles et ceux qui ont déjà goûté à l'escape game." },
+  { id: 'difficile', nom: 'Expert', animal: 'Le renard',
+    texte: "Le tansu ne se livre qu'aux plus rusés. Peu d'indices, beaucoup de patience, aucun droit à l'erreur." },
 ];
 ---
 <html lang="fr">
@@ -28,6 +30,14 @@ const niveaux = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>L'esprit du tansu — Kagu</title>
     <meta name="description" content="Kagu fête ses 10 ans : un escape game autour du tansu, le meuble japonais à secrets. Du 10 au 23 avril 2027 à Paris." />
+    <script is:inline>
+      // Thème choisi avant le premier rendu (?theme=blanc|gris|noir, mémorisé)
+      (function () {
+        var t = new URLSearchParams(location.search).get('theme');
+        try { if (t) localStorage.setItem('kagu-theme', t); else t = localStorage.getItem('kagu-theme'); } catch (e) {}
+        if (t === 'gris' || t === 'noir') document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -35,105 +45,128 @@ const niveaux = [
       rel="stylesheet"
     />
   </head>
-  <body class="grain bg-paper text-encre overflow-x-hidden">
+  <body class="grain overflow-x-hidden">
 
     <!-- Navigation -->
-    <header class="fixed top-0 inset-x-0 z-40 flex items-center justify-between px-5 md:px-10 py-4 mix-blend-difference text-paper">
+    <header class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-5 md:px-10 py-5 mix-blend-difference text-paper">
       <a href="#" class="leading-none text-center" aria-label="Kagu, accueil">
         <span class="block font-jp font-bold text-xl">家具</span>
         <span class="block font-serif font-light text-lg -mt-1">kagu</span>
       </a>
-      <nav class="hidden md:flex gap-8 text-sm font-medium uppercase tracking-wide">
-        <a href="#concept" class="hover:opacity-60 transition">Le concept</a>
+      <nav class="hidden md:flex gap-10 text-xs font-semibold uppercase tracking-[.18em]">
+        <a href="#intro" class="hover:opacity-60 transition">Le jeu</a>
         <a href="#niveaux" class="hover:opacity-60 transition">Niveaux</a>
         <a href="#infos" class="hover:opacity-60 transition">Infos</a>
       </nav>
-      <a href="#reserver" class="text-sm font-semibold uppercase tracking-wide border border-current rounded-full px-4 py-2 hover:bg-paper hover:text-encre transition">
+      <a href="#reserver" class="text-xs font-semibold uppercase tracking-[.18em] border border-current rounded-full px-4 py-2 hover:bg-paper hover:text-encre transition">
         Réserver
       </a>
     </header>
 
     <main>
-      <!-- Hero -->
-      <section class="relative min-h-svh flex flex-col justify-end px-5 md:px-10 pb-10 pt-28 overflow-hidden">
-        <img
-          src="/img/hibou.png"
-          alt=""
-          class="hero-illu absolute right-[-15%] md:right-[2%] top-[8%] w-[85%] md:w-[44%] max-w-[640px] opacity-90 pointer-events-none select-none"
-        />
-        <p class="hero-line text-sm md:text-base font-semibold uppercase tracking-widest">
-          Kagu · 10<sup>e</sup> anniversaire · 十周年
-        </p>
-        <h1 class="relative mt-3 font-sans font-bold uppercase leading-[.85] tracking-tight text-[17vw] md:text-[11vw]">
-          <span class="hero-line block">L'esprit</span>
-          <span class="hero-line block">du <span class="text-rouge">tansu</span></span>
-        </h1>
-        <div class="hero-line mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <p class="max-w-md text-lg md:text-xl leading-snug">
-            Un escape game au cœur d'un meuble japonais à secrets.
-            Du 10 au 23 avril 2027, à Paris.
+      <!-- HERO : scène collante sur 2,6 écrans, couches en parallaxe -->
+      <section id="hero" class="relative h-[260svh]">
+        <div class="sticky top-0 h-svh overflow-hidden">
+
+          <!-- Couche 0 : kanji géant -->
+          <div class="h-kanji absolute inset-0 grid place-items-center pointer-events-none select-none" aria-hidden="true">
+            <span class="font-jp font-bold leading-none text-[64vw] md:text-[46vw] opacity-[.06] translate-y-[4%]">家具</span>
+          </div>
+
+          <!-- Couche 1 : fleurs -->
+          {fleurs.map((f) => (
+            <img
+              src={`/img/${f.src}`}
+              alt=""
+              class={`h-fleur ink-w absolute opacity-80 pointer-events-none select-none ${f.cls}`}
+              data-y={f.y}
+              data-r={f.r}
+            />
+          ))}
+
+          <!-- Couche 2 : titre -->
+          <h1 class="absolute inset-0 pointer-events-none font-bold uppercase leading-[.82] tracking-[-.04em] text-[19vw] md:text-[13.5vw]">
+            <span class="h-t1 absolute left-5 md:left-10 top-[17%] md:top-[14%]">
+              <span class="split-mask">{split("L'esprit").map((c) => <span class="split-char">{c}</span>)}</span>
+            </span>
+            <span class="h-t2 absolute right-5 md:right-10 bottom-[19%] md:bottom-[12%] text-right">
+              <span class="split-mask">{split('du').map((c) => <span class="split-char">{c}</span>)}</span>{' '}
+              <span class="split-mask text-rouge">{split('tansu').map((c) => <span class="split-char">{c}</span>)}</span>
+            </span>
+          </h1>
+
+          <!-- Couche 3 : hibou -->
+          <div class="absolute inset-0 grid place-items-center pointer-events-none">
+            <img src="/img/hibou.png" alt="Hibou gardien, estampe" class="h-hibou ink-d w-[80vw] md:w-[33vw] max-w-[560px] translate-y-[2%]" />
+          </div>
+
+          <!-- Couche 4 : shishi au premier plan -->
+          <img
+            src="/img/shishi.png"
+            alt=""
+            class="h-shishi ink-inv absolute left-[-22%] md:left-[-3%] bottom-[-62%] md:bottom-[-70%] w-[70vw] md:w-[27vw] pointer-events-none select-none"
+          />
+
+          <!-- Méta -->
+          <div class="h-meta absolute left-5 md:left-10 bottom-6 text-[11px] md:text-xs font-semibold uppercase tracking-[.18em] leading-relaxed">
+            <p>Escape game</p>
+            <p class="opacity-60">10—23.04.2027 · Paris</p>
+          </div>
+          <div class="h-meta absolute right-5 md:right-10 bottom-6 flex items-center gap-3 text-[11px] md:text-xs font-semibold uppercase tracking-[.18em]">
+            <span class="opacity-60">Scroll</span>
+            <span class="block w-px h-10 bg-current origin-top h-scroll-line"></span>
+          </div>
+          <p class="h-meta vertical hidden md:block absolute right-10 top-1/2 -translate-y-1/2 font-jp text-sm tracking-[.5em] opacity-60">
+            十周年 · 家具
           </p>
-          <a href="#niveaux" class="self-start md:self-auto inline-flex items-center gap-3 bg-encre text-paper rounded-full px-6 py-3 font-semibold hover:bg-rouge transition">
-            Choisir mon niveau <span aria-hidden="true">↓</span>
-          </a>
+          <p class="h-meta hidden md:block absolute left-10 top-1/2 -translate-y-1/2 text-xs font-semibold uppercase tracking-[.18em] opacity-60 -rotate-90 origin-left translate-x-3">
+            48.862725 — 2.287592
+          </p>
         </div>
       </section>
 
-      <!-- Concept -->
-      <section id="concept" class="relative bg-encre text-paper px-5 md:px-10 py-24 md:py-40 overflow-hidden">
-        <img
-          src="/img/shishi.png"
-          alt=""
-          class="parallax absolute -left-[20%] md:left-[-4%] top-10 w-[70%] md:w-[34%] opacity-25 md:opacity-60 pointer-events-none select-none"
-          data-speed="-0.15"
-        />
-        <div class="relative md:ml-[42%] max-w-2xl">
-          <p class="reveal text-sm font-semibold uppercase tracking-widest text-vert">Le concept</p>
-          <h2 class="reveal mt-4 text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight">
-            Le tansu cache toujours quelque chose.
-          </h2>
-          <div class="reveal mt-8 space-y-5 text-lg md:text-xl leading-relaxed text-paper/80">
-            <p>
-              Au Japon, le <em class="font-serif not-italic text-paper">tansu</em> est un meuble de rangement
-              en bois. Derrière ses tiroirs se glissent des compartiments secrets, des serrures
-              et des doubles fonds, pensés pour protéger ce qui compte.
-            </p>
-            <p>
-              Pour ses 10 ans, Kagu en a fait un jeu. Vous avez une heure pour percer ses mystères,
-              tiroir après tiroir.
-            </p>
-          </div>
+      <!-- INTRO : contexte escape game -->
+      <section id="intro" class="relative px-5 md:px-10 pt-[18vh] pb-[24vh]">
+        <div class="grid md:grid-cols-12 gap-8">
+          <p class="md:col-span-3 text-xs font-semibold uppercase tracking-[.18em]">
+            <span class="text-rouge">(01)</span> — Le jeu
+          </p>
+          <p class="intro-text md:col-span-9 text-[8.5vw] md:text-[4.4vw] font-semibold leading-[1.05] tracking-[-.03em]">
+            {intro.split(' ').map((w) => <span class="intro-w inline-block mr-[.22em]">{w}</span>)}
+          </p>
         </div>
+        <dl class="mt-16 md:mt-24 md:ml-[25%] grid grid-cols-2 md:grid-cols-4 gap-y-8 border-t border-current/20 pt-6 text-xs font-semibold uppercase tracking-[.18em]">
+          <div><dt class="opacity-50">Format</dt><dd class="mt-2 text-base normal-case tracking-normal">Escape game</dd></div>
+          <div><dt class="opacity-50">Durée</dt><dd class="mt-2 text-base normal-case tracking-normal">60 minutes</dd></div>
+          <div><dt class="opacity-50">Difficulté</dt><dd class="mt-2 text-base normal-case tracking-normal">3 niveaux</dd></div>
+          <div><dt class="opacity-50">Dates</dt><dd class="mt-2 text-base normal-case tracking-normal">10 — 23 avril 2027</dd></div>
+        </dl>
       </section>
 
       <!-- Niveaux -->
-      <section id="niveaux" class="px-5 md:px-10 py-24 md:py-36">
-        <div class="max-w-3xl">
-          <p class="reveal text-sm font-semibold uppercase tracking-widest text-rouge">Trois niveaux</p>
-          <h2 class="reveal mt-4 text-4xl md:text-6xl font-bold leading-[1.02] tracking-tight">
-            Choisissez votre animal.
+      <section id="niveaux" class="px-5 md:px-10 pb-28 md:pb-40">
+        <div class="grid md:grid-cols-12 gap-8 items-end">
+          <p class="md:col-span-3 text-xs font-semibold uppercase tracking-[.18em]"><span class="text-rouge">(02)</span> — Niveaux</p>
+          <h2 class="reveal md:col-span-9 text-[11vw] md:text-[6vw] font-bold uppercase leading-[.9] tracking-[-.04em]">
+            Choisissez<br />votre animal
           </h2>
-          <p class="reveal mt-5 text-lg text-encre/70">
-            <span class="hidden md:inline">Survolez</span><span class="md:hidden">Touchez</span> un ticket pour le retourner.
-          </p>
         </div>
+        <p class="reveal mt-6 md:ml-[25%] opacity-60">
+          <span class="hidden md:inline">Survolez</span><span class="md:hidden">Touchez</span> un ticket pour le retourner.
+        </p>
 
-        <div class="mt-14 grid gap-12 md:gap-8 md:grid-cols-3">
+        <div class="mt-16 grid gap-14 md:gap-8 md:grid-cols-3">
           {niveaux.map((n, i) => (
             <article class="reveal flex flex-col items-center text-center" style={`--d:${i * 0.12}s`}>
-              <button
-                type="button"
-                class="ticket w-[72%] md:w-full max-w-[300px] cursor-pointer"
-                aria-label={`Retourner le ticket ${n.nom}`}
-              >
-                <div class="ticket-inner drop-shadow-[0_18px_25px_rgba(46,45,43,.28)]">
-                  <img class="ticket-face block w-full h-auto" src={`/img/tickets/${n.id}-verso.png`} alt={`Ticket ${n.nom}`} width="360" height="599" loading="lazy" />
-                  <img class="ticket-face back block w-full h-auto" src={`/img/tickets/${n.id}-recto.png`} alt="Infos du ticket : 9h-10h, du 10 au 23 avril 2027, Paris" width="360" height="599" loading="lazy" />
+              <button type="button" class="ticket w-[72%] md:w-full max-w-[300px] cursor-pointer" aria-label={`Retourner le ticket ${n.nom}`}>
+                <div class="ticket-inner drop-shadow-[0_18px_25px_rgba(0,0,0,.28)]">
+                  <img class="ticket-face block w-full h-auto" src={`/img/tickets/${n.id}-verso.png`} alt={`Ticket ${n.nom}`} width="360" height="599" />
+                  <img class="ticket-face back block w-full h-auto" src={`/img/tickets/${n.id}-recto.png`} alt="Infos du ticket : 9h-10h, du 10 au 23 avril 2027, Paris" width="360" height="599" />
                 </div>
               </button>
               <h3 class="mt-8 text-2xl font-bold uppercase tracking-tight">{n.nom}</h3>
               <p class="mt-1 font-serif text-lg">{n.animal}</p>
-              <p class="mt-3 max-w-xs text-encre/70 leading-relaxed">{n.texte}</p>
+              <p class="mt-3 max-w-xs opacity-70 leading-relaxed">{n.texte}</p>
             </article>
           ))}
         </div>
@@ -141,24 +174,19 @@ const niveaux = [
 
       <!-- Infos pratiques -->
       <section id="infos" class="bg-rouge text-paper px-5 md:px-10 py-24 md:py-36 relative overflow-hidden">
-        <img
-          src="/img/renard.png"
-          alt=""
-          class="parallax absolute right-[-25%] md:right-[-4%] bottom-[-10%] w-[80%] md:w-[30%] opacity-20 md:opacity-30 pointer-events-none select-none"
-          data-speed="0.12"
-        />
-        <p class="reveal text-sm font-semibold uppercase tracking-widest">Infos pratiques</p>
+        <img src="/img/renard.png" alt="" class="parallax absolute right-[-25%] md:right-[-4%] bottom-[-10%] w-[80%] md:w-[30%] opacity-25 pointer-events-none select-none" data-speed="0.12" />
+        <p class="text-xs font-semibold uppercase tracking-[.18em]">(03) — Infos pratiques</p>
         <dl class="relative mt-10 grid gap-10 md:grid-cols-3 max-w-5xl">
           <div class="reveal">
-            <dt class="text-sm uppercase tracking-widest opacity-70">Quand</dt>
+            <dt class="text-xs uppercase tracking-[.18em] opacity-70">Quand</dt>
             <dd class="mt-2 text-3xl md:text-4xl font-bold leading-tight">10 — 23<br />avril 2027</dd>
           </div>
           <div class="reveal">
-            <dt class="text-sm uppercase tracking-widest opacity-70">Où</dt>
+            <dt class="text-xs uppercase tracking-[.18em] opacity-70">Où</dt>
             <dd class="mt-2 text-3xl md:text-4xl font-bold leading-tight">35 place de la République<br />75016 Paris</dd>
           </div>
           <div class="reveal">
-            <dt class="text-sm uppercase tracking-widest opacity-70">Places</dt>
+            <dt class="text-xs uppercase tracking-[.18em] opacity-70">Places</dt>
             <dd class="mt-2 text-3xl md:text-4xl font-bold leading-tight">900 tickets<br />numérotés</dd>
           </div>
         </dl>
@@ -170,23 +198,30 @@ const niveaux = [
       <!-- Réserver -->
       <section id="reserver" class="px-5 md:px-10 py-28 md:py-44 text-center">
         <p class="reveal font-jp font-bold text-rouge text-5xl md:text-7xl">家具</p>
-        <h2 class="reveal mt-6 text-4xl md:text-7xl font-bold uppercase leading-[.95] tracking-tight">
+        <h2 class="reveal mt-6 text-[11vw] md:text-7xl font-bold uppercase leading-[.92] tracking-[-.04em]">
           Prêt à ouvrir<br />le tansu ?
         </h2>
-        <p class="reveal mt-6 text-lg text-encre/70">Les réservations ouvrent bientôt.</p>
-        <a href="mailto:contact@kagu-furnitures.fr" class="reveal mt-10 inline-flex items-center gap-3 bg-vert text-encre rounded-full px-8 py-4 text-lg font-bold hover:bg-encre hover:text-vert transition">
+        <p class="reveal mt-6 text-lg opacity-70">Les réservations ouvrent bientôt.</p>
+        <a href="#niveaux" class="reveal mt-10 inline-flex items-center gap-3 bg-vert text-encre rounded-full px-8 py-4 text-lg font-bold hover:bg-rouge hover:text-paper transition">
           Être prévenu
         </a>
       </section>
     </main>
 
-    <footer class="bg-encre text-paper px-5 md:px-10 py-10 flex flex-col md:flex-row gap-6 md:items-end md:justify-between">
+    <footer class="border-t border-current/15 px-5 md:px-10 py-10 flex flex-col md:flex-row gap-6 md:items-end md:justify-between">
       <div class="leading-none">
         <span class="block font-jp font-bold text-3xl">家具</span>
         <span class="block font-serif font-light text-3xl -mt-1">kagu</span>
       </div>
-      <p class="text-sm opacity-60">48.862725, 2.287592 · 75016 Paris · 10<sup>e</sup> anniversaire</p>
+      <p class="text-xs uppercase tracking-[.18em] opacity-60">48.862725, 2.287592 · 75016 Paris · 10<sup>e</sup> anniversaire</p>
     </footer>
+
+    <!-- Sélecteur de fond (pour tester) -->
+    <div class="fixed left-1/2 -translate-x-1/2 bottom-4 z-50 flex gap-2 rounded-full bg-black/40 backdrop-blur px-2 py-2" aria-label="Choix du fond">
+      <button data-set-theme="blanc" class="w-6 h-6 rounded-full bg-[#E8E8E8] ring-1 ring-white/40" title="Blanc"></button>
+      <button data-set-theme="gris" class="w-6 h-6 rounded-full bg-[#434343] ring-1 ring-white/40" title="#434343"></button>
+      <button data-set-theme="noir" class="w-6 h-6 rounded-full bg-[#1B1B1B] ring-1 ring-white/40" title="#1B1B1B"></button>
+    </div>
 
     <script>
       import Lenis from 'lenis';
@@ -196,6 +231,16 @@ const niveaux = [
       gsap.registerPlugin(ScrollTrigger);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      // Sélecteur de fond
+      document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const t = b.dataset.setTheme!;
+          if (t === 'blanc') delete document.documentElement.dataset.theme;
+          else document.documentElement.dataset.theme = t;
+          try { localStorage.setItem('kagu-theme', t); } catch {}
+        });
+      });
+
       // Tickets : retournement au toucher
       document.querySelectorAll<HTMLElement>('.ticket').forEach((t) => {
         t.addEventListener('click', () => t.classList.toggle('is-flipped'));
@@ -204,43 +249,69 @@ const niveaux = [
       // Défilement fluide + liens d'ancre
       let lenis: Lenis | null = null;
       if (!reduce) {
-        lenis = new Lenis();
+        lenis = new Lenis({ lerp: 0.09 });
         lenis.on('scroll', ScrollTrigger.update);
         gsap.ticker.add((time) => lenis!.raf(time * 1000));
         gsap.ticker.lagSmoothing(0);
       }
       document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
         a.addEventListener('click', (e) => {
-          const id = a.getAttribute('href')!;
           if (!lenis) return;
           e.preventDefault();
-          lenis.scrollTo(id === '#' ? 0 : id, { offset: -10 });
+          const id = a.getAttribute('href')!;
+          lenis.scrollTo(id === '#' ? 0 : id);
         });
       });
 
       if (!reduce) {
-        // Entrée du hero
-        gsap.from('.hero-line', { yPercent: 40, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: 0.12 });
-        gsap.from('.hero-illu', { y: 60, opacity: 0, scale: 0.94, duration: 1.6, ease: 'power3.out', delay: 0.2 });
-        gsap.to('.hero-illu', {
-          yPercent: 18, rotate: 4, ease: 'none',
-          scrollTrigger: { trigger: '.hero-illu', start: 'top top', end: 'bottom top', scrub: true },
-        });
+        // Entrée
+        const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
+        intro
+          .from('.h-kanji span', { opacity: 0, scale: 1.15, duration: 2.4 }, 0)
+          .from('.h-hibou', { opacity: 0, scale: 0.82, y: 80, duration: 2 }, 0.15)
+          .from('.split-char', { yPercent: 110, duration: 1.4, stagger: 0.035 }, 0.3)
+          .from('.h-fleur', { opacity: 0, y: 120, duration: 2, stagger: 0.08 }, 0.4)
+          .from('.h-shishi', { opacity: 0, y: 160, duration: 2 }, 0.6)
+          .from('.h-meta', { opacity: 0, duration: 1 }, 1.1);
 
-        // Apparitions au scroll
+        gsap.fromTo('.h-scroll-line', { scaleY: 0 }, { scaleY: 1, duration: 1.4, ease: 'power2.inOut', repeat: -1, yoyo: true });
+
+        // Parallaxe du hero, pilotée par le scroll
+        const hero = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: 1 },
+        });
+        hero
+          .to('.h-kanji span', { yPercent: -18, scale: 1.25 }, 0)
+          .to('.h-t1', { xPercent: -38, yPercent: -40 }, 0)
+          .to('.h-t2', { xPercent: 38, yPercent: 40 }, 0)
+          .to('.h-hibou', { scale: 1.45, yPercent: -6 }, 0)
+          .to('.h-shishi', { yPercent: -150, rotate: -6 }, 0)
+          .to('.h-meta', { opacity: 0 }, 0);
+        gsap.utils.toArray<HTMLElement>('.h-fleur').forEach((el) => {
+          hero.to(el, { y: () => -window.innerHeight * (+el.dataset.y! / 100), rotate: +el.dataset.r! }, 0);
+        });
+        // Le hibou s'efface à la toute fin, l'intro prend le relais
+        hero.to('.h-hibou', { opacity: 0, duration: 0.25 }, 0.75);
+
+        // Intro : mots révélés au scroll
+        gsap.fromTo('.intro-w',
+          { opacity: 0.12 },
+          { opacity: 1, ease: 'none', stagger: 0.1,
+            scrollTrigger: { trigger: '.intro-text', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+
+        // Apparitions
         gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
           gsap.from(el, {
-            y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
+            y: 50, opacity: 0, duration: 1.1, ease: 'expo.out',
             delay: parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0,
             scrollTrigger: { trigger: el, start: 'top 88%' },
           });
         });
 
-        // Parallaxe des estampes
         gsap.utils.toArray<HTMLElement>('.parallax').forEach((el) => {
-          const speed = parseFloat(el.dataset.speed || '0.1');
           gsap.to(el, {
-            yPercent: speed * 100, ease: 'none',
+            yPercent: parseFloat(el.dataset.speed || '0.1') * 100, ease: 'none',
             scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true },
           });
         });

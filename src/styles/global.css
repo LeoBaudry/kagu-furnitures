@@ -11,24 +11,59 @@
   --font-serif: "Noto Serif", Georgia, serif;
 }
 
+/* Thème : fond et texte pilotés par data-theme sur <html> */
+:root {
+  --bg: #E8E8E8;
+  --fg: #2E2D2B;
+}
+:root[data-theme="gris"] { --bg: #434343; --fg: #E8E8E8; }
+:root[data-theme="noir"] { --bg: #1B1B1B; --fg: #E8E8E8; }
+
+@theme inline {
+  --color-fond: var(--bg);
+  --color-texte: var(--fg);
+}
+
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 
 body {
   font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--fg);
   -webkit-font-smoothing: antialiased;
+  transition: background-color .5s, color .5s;
 }
 
-/* Grain papier, comme sur les mockups */
+/* Illustrations : les blanches passent à l'encre sur fond clair,
+   le hibou (sombre) s'inverse sur fond foncé */
+.ink-w { filter: brightness(0); }
+.ink-d { filter: none; }
+:root[data-theme="gris"] .ink-w,
+:root[data-theme="noir"] .ink-w { filter: none; }
+:root[data-theme="gris"] .ink-d,
+:root[data-theme="noir"] .ink-d { filter: invert(1) brightness(1.1); }
+/* Shishi (traits blancs sur corps noir) : inversé sur fond clair */
+.ink-inv { filter: invert(1); }
+:root[data-theme="gris"] .ink-inv,
+:root[data-theme="noir"] .ink-inv { filter: none; }
+
+/* Grain papier */
 .grain::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 50;
-  opacity: .07;
+  z-index: 60;
+  opacity: .08;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+
+/* Titre découpé en lettres, révélées depuis un masque */
+.split-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
+.split-char { display: inline-block; will-change: transform; }
+
+.vertical { writing-mode: vertical-rl; }
 
 /* Tickets : retournement recto / verso */
 .ticket { perspective: 1200px; }
