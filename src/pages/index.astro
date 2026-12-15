@@ -1,18 +1,13 @@
----
+﻿---
 import '../styles/global.css';
 
-const split = (s: string) => [...s];
-
-const intro =
-  "Pour ses dix ans, Kagu cache ses secrets dans un tansu, le meuble japonais aux tiroirs dérobés.";
-
 const niveaux = [
-  { id: 'facile', nom: 'Débutant', animal: 'Le rat',
-    texte: "Premiers tiroirs, premiers secrets. Pour découvrir le tansu en famille ou entre amis." },
-  { id: 'moyen', nom: 'Confirmé', animal: 'Le héron',
-    texte: "Des mécanismes plus fins, des indices cachés dans le bois. Pour celles et ceux qui ont déjà joué." },
+  { id: 'facile', nom: 'DÃ©butant', animal: 'Le rat',
+    texte: "Les premiers tiroirs s'ouvrent sans trop rÃ©sister. Un bon point de dÃ©part pour dÃ©couvrir l'univers du tansu en famille, ou entre amis qui n'ont jamais tentÃ© d'escape game." },
+  { id: 'moyen', nom: 'ConfirmÃ©', animal: 'Le hÃ©ron',
+    texte: "Les mÃ©canismes deviennent plus fins et les indices se cachent dans le grain du bois, pour les Ã©quipes qui ont dÃ©jÃ  quelques salles derriÃ¨re elles." },
   { id: 'difficile', nom: 'Expert', animal: 'Le renard',
-    texte: "Le tansu ne se livre qu'aux plus rusés. Peu d'indices, beaucoup de patience." },
+    texte: "Le tansu ne se livre qu'aux plus rusÃ©s, avec trÃ¨s peu d'indices et des Ã©nigmes qui demandent autant de patience que de sens de l'observation." },
 ];
 ---
 <html lang="fr">
@@ -20,9 +15,9 @@ const niveaux = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>L'esprit du tansu | Kagu</title>
-    <meta name="description" content="Kagu fête ses 10 ans avec un escape game autour du tansu, le meuble japonais à secrets. Du 10 au 23 avril 2027 à Paris." />
+    <meta name="description" content="Kagu fÃªte ses 10 ans avec un escape game autour du tansu, le meuble japonais Ã  secrets. Du 10 au 23 avril 2027 Ã  Paris." />
     <script is:inline>
-      // Thème choisi avant le premier rendu (?theme=blanc|gris|noir, mémorisé)
+      // ThÃ¨me choisi avant le premier rendu (?theme=blanc|gris|noir, mÃ©morisÃ©)
       (function () {
         var t = new URLSearchParams(location.search).get('theme');
         try { if (t) localStorage.setItem('kagu-theme', t); else t = localStorage.getItem('kagu-theme'); } catch (e) {}
@@ -41,131 +36,132 @@ const niveaux = [
     <!-- Navigation -->
     <header class="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-5 md:px-10 py-5 mix-blend-difference text-paper">
       <a href="#" class="leading-none text-center" aria-label="Kagu, accueil">
-        <span class="block font-jp font-bold text-xl">家具</span>
+        <span class="block font-jp font-bold text-xl">å®¶å…·</span>
         <span class="block font-serif font-light text-lg -mt-1">kagu</span>
       </a>
       <nav class="hidden md:flex gap-10 font-mono text-xs uppercase">
-        <a href="#jeu" class="hover:opacity-60 transition">Le jeu</a>
-        <a href="#niveaux" class="hover:opacity-60 transition">Niveaux</a>
-        <a href="#infos" class="hover:opacity-60 transition">Infos</a>
+        <a href="#jeu" data-roll>Le jeu</a>
+        <a href="#niveaux" data-roll>Niveaux</a>
+        <a href="#infos" data-roll>Infos</a>
       </nav>
-      <a href="#reserver" class="font-mono text-xs uppercase border border-current px-4 py-2 hover:bg-paper hover:text-encre transition">
-        Réserver
-      </a>
+      <a href="#reserver" class="font-mono text-xs uppercase border border-current px-4 py-2" data-roll>RÃ©server</a>
     </header>
 
     <main>
-      <!-- HERO : image de 1,4 écran en parallaxe, titre et accroche centrés -->
-      <section id="hero" class="relative h-[140svh] overflow-hidden bg-black text-paper">
-        <div class="h-inner absolute inset-0 origin-top">
+      <!-- HERO : image de 1,4 Ã©cran en parallaxe, titre et accroche centrÃ©s -->
+      <section id="hero" class="panel z-[1] relative h-[140svh] overflow-hidden bg-black text-paper">
+        <div class="panel-scale absolute inset-0 origin-top">
           <img
             src="https://picsum.photos/seed/kagu-tansu/2000/2600"
             alt=""
             class="h-img absolute inset-x-0 top-[-12%] w-full h-[124%] object-cover will-change-transform"
           />
           <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
-          <div class="h-dim absolute inset-0 bg-black opacity-0" aria-hidden="true"></div>
         </div>
 
         <div class="h-content relative h-svh flex flex-col items-center justify-center text-center px-5">
-          <h1 class="font-semibold uppercase leading-[.86] tracking-[-.045em] text-[17vw] md:text-[11vw]">
-            <span class="block"><span class="split-mask">{split("L'esprit").map((c) => <span class="split-char">{c}</span>)}</span></span>
-            <span class="block"><span class="split-mask">{split('du').map((c) => <span class="split-char">{c}</span>)}</span>{' '}<span class="split-mask text-rouge">{split('tansu').map((c) => <span class="split-char">{c}</span>)}</span></span>
+          <h1 class="h-title font-semibold uppercase leading-[.88] tracking-[-.045em] text-[16vw] md:text-[11vw]">
+            L'esprit<br />du tansu
           </h1>
-          <p class="h-accroche mt-8 max-w-md text-lg md:text-2xl leading-snug">
-            Une heure pour ouvrir un meuble qui ne veut pas l'être.
+          <p class="h-accroche mt-8 max-w-xl text-lg md:text-2xl leading-snug">
+            Pendant deux semaines, Kagu vous enferme une heure avec un tansu dont personne n'a encore trouvÃ© tous les secrets.
           </p>
         </div>
+        <div class="panel-dim" aria-hidden="true"></div>
       </section>
 
-      <!-- LE JEU : glisse par-dessus le hero -->
-      <section id="jeu" class="relative z-10 bg-fond px-5 md:px-10 pt-[20vh] pb-[26vh]">
-        <div class="grid md:grid-cols-12 gap-8">
-          <p class="label md:col-span-3 self-start mt-3">Le jeu</p>
+      <!-- LE JEU -->
+      <section id="jeu" class="panel z-[2] relative bg-fond px-5 md:px-10 pt-[20vh] pb-[24vh] overflow-hidden">
+        <div class="panel-scale grid md:grid-cols-12 gap-8 origin-top">
+          <p class="label md:col-span-3 self-start mt-3" data-lines>Le jeu</p>
           <div class="md:col-span-9">
-            <p class="intro-text text-[8.4vw] md:text-[4.2vw] leading-[1.12] tracking-[-.02em]">
-              {intro.split(' ').map((w) => <span class="intro-w inline-block mr-[.24em]">{w}</span>)}
+            <p class="text-[7.6vw] md:text-[3.9vw] leading-[1.12] tracking-[-.02em]" data-lines>
+              Pour fÃªter ses dix ans, Kagu a cachÃ© ses secrets dans un tansu, ce meuble japonais dont les tiroirs dÃ©robÃ©s et les doubles fonds protÃ¨gent depuis des siÃ¨cles ce qui compte vraiment.
             </p>
-            <p class="reveal mt-12 max-w-xl text-lg md:text-xl leading-relaxed opacity-70">
-              Un escape game d'une heure, en équipe, du 10 au 23 avril 2027 à Paris.
-              Trois niveaux de difficulté et un seul objectif : atteindre le dernier tiroir.
+            <p class="mt-12 max-w-xl text-lg md:text-xl leading-relaxed opacity-70" data-lines>
+              L'escape game se joue en Ã©quipe pendant une heure, du 10 au 23 avril 2027 Ã  Paris. Trois niveaux de difficultÃ© permettent Ã  chacun de trouver le tansu qui lui rÃ©siste juste assez.
             </p>
           </div>
         </div>
+        <div class="panel-dim" aria-hidden="true"></div>
       </section>
 
-      <!-- NIVEAUX : s'ouvre comme un tiroir, puis défilement horizontal -->
-      <div class="relative z-10 bg-fond">
-      <section id="niveaux" class="niv relative bg-alt text-alt-texte overflow-hidden">
-        <div class="niv-track flex items-center h-svh w-max gap-[10vw] md:gap-[8vw] pl-5 md:pl-10 pr-[10vw]">
-          <div class="shrink-0 w-[82vw] md:w-[38vw]">
-            <p class="label">Niveaux</p>
-            <h2 class="mt-8 text-[13vw] md:text-[6.4vw] font-semibold uppercase leading-[.9] tracking-[-.045em]">
-              Trois niveaux, trois animaux
-            </h2>
-            <p class="mt-8 max-w-sm text-lg opacity-70">
-              Chaque ticket porte un animal. <span class="hidden md:inline">Survolez-le</span><span class="md:hidden">Touchez-le</span> pour découvrir son revers.
-            </p>
-          </div>
+      <!-- NIVEAUX : seule exception, on feuillette les tickets Ã  l'horizontale -->
+      <div id="niveaux" class="niv panel z-[3] relative bg-alt text-alt-texte">
+        <div class="sticky top-0 h-svh overflow-hidden">
+          <div class="niv-track flex items-center h-full w-max gap-[10vw] md:gap-[8vw] pl-5 md:pl-10 pr-[10vw]">
+            <div class="shrink-0 w-[82vw] md:w-[38vw]">
+              <p class="label" data-lines>Niveaux</p>
+              <h2 class="mt-8 text-[13vw] md:text-[6.4vw] font-semibold uppercase leading-[.9] tracking-[-.045em]" data-chars>
+                Trois niveaux, trois animaux
+              </h2>
+              <p class="mt-8 max-w-sm text-lg opacity-70" data-lines>
+                Chaque ticket porte l'animal de votre niveau. <span class="hidden md:inline">Survolez-le</span><span class="md:hidden">Touchez-le</span> pour lire au dos l'heure et le lieu de votre session.
+              </p>
+            </div>
 
-          {niveaux.map((n) => (
-            <article class="niv-card shrink-0 w-[82vw] md:w-[44vw] flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
-              <button type="button" class="ticket shrink-0 w-[46vw] md:w-[17vw] max-w-[300px] cursor-pointer" aria-label={`Retourner le ticket ${n.nom}`}>
-                <div class="ticket-inner drop-shadow-[0_22px_30px_rgba(0,0,0,.35)]">
-                  <img class="ticket-face block w-full h-auto" src={`/img/tickets/${n.id}-verso.png`} alt={`Ticket ${n.nom}`} width="360" height="599" />
-                  <img class="ticket-face back block w-full h-auto" src={`/img/tickets/${n.id}-recto.png`} alt="Revers du ticket : 9h-10h, du 10 au 23 avril 2027, Paris" width="360" height="599" />
+            {niveaux.map((n) => (
+              <article class="niv-card shrink-0 w-[82vw] md:w-[46vw] flex flex-col md:flex-row md:items-center gap-8 md:gap-12">
+                <button type="button" class="ticket shrink-0 w-[46vw] md:w-[17vw] max-w-[300px] cursor-pointer" aria-label={`Retourner le ticket ${n.nom}`}>
+                  <div class="ticket-inner drop-shadow-[0_22px_30px_rgba(0,0,0,.35)]">
+                    <img class="ticket-face block w-full h-auto" src={`/img/tickets/${n.id}-verso.png`} alt={`Ticket ${n.nom}`} width="360" height="599" />
+                    <img class="ticket-face back block w-full h-auto" src={`/img/tickets/${n.id}-recto.png`} alt="Revers du ticket : 9h-10h, du 10 au 23 avril 2027, Paris" width="360" height="599" />
+                  </div>
+                </button>
+                <div>
+                  <p class="font-serif text-xl opacity-70">{n.animal}</p>
+                  <h3 class="mt-1 text-5xl md:text-6xl font-semibold uppercase tracking-[-.04em]" data-roll data-roll-auto>{n.nom}</h3>
+                  <p class="mt-5 max-w-sm text-lg leading-relaxed opacity-70">{n.texte}</p>
                 </div>
-              </button>
-              <div>
-                <p class="font-serif text-xl opacity-70">{n.animal}</p>
-                <h3 class="mt-1 text-5xl md:text-6xl font-semibold uppercase tracking-[-.04em]">{n.nom}</h3>
-                <p class="mt-5 max-w-xs text-lg leading-relaxed opacity-70">{n.texte}</p>
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
-      </section>
+        <div class="panel-dim" aria-hidden="true"></div>
       </div>
 
-      <!-- INFOS : un cercle rouge s'ouvre comme un tampon hanko -->
-      <section id="infos" class="infos relative z-10 h-svh bg-fond overflow-hidden">
-        <div class="hanko absolute inset-0 bg-rouge text-paper flex flex-col justify-center px-5 md:px-10" style="clip-path: circle(0% at 50% 50%)">
-          <img src="/img/renard.png" alt="" class="absolute right-[-30%] md:right-[-2%] bottom-[-12%] w-[90%] md:w-[34%] opacity-20 pointer-events-none select-none" />
-          <p class="label relative [&::before]:text-paper">Infos pratiques</p>
-          <div class="infos-lines relative mt-10 md:mt-14 space-y-3 md:space-y-2">
-            <p class="text-[9vw] md:text-[5.6vw] font-semibold leading-[1] tracking-[-.04em]">Du 10 au 23 avril 2027</p>
-            <p class="text-[9vw] md:text-[5.6vw] font-semibold leading-[1] tracking-[-.04em]">35 place de la République, Paris</p>
-            <p class="text-[9vw] md:text-[5.6vw] font-semibold leading-[1] tracking-[-.04em] opacity-60">900 tickets numérotés</p>
+      <!-- INFOS -->
+      <section id="infos" class="panel z-[4] relative bg-rouge text-paper min-h-svh flex flex-col justify-center px-5 md:px-10 py-[18vh] overflow-hidden">
+        <div class="panel-scale relative origin-top">
+          <img src="/img/renard.png" alt="" class="absolute right-[-30%] md:right-[-2%] top-[10%] w-[90%] md:w-[34%] opacity-20 pointer-events-none select-none" />
+          <p class="label relative" data-lines>Infos pratiques</p>
+          <div class="relative mt-10 md:mt-14 space-y-2 text-[8vw] md:text-[5.6vw] font-semibold leading-[1.02] tracking-[-.04em]">
+            <p data-chars>Du 10 au 23 avril 2027</p>
+            <p data-chars>35 place de la RÃ©publique, Paris</p>
+            <p data-chars>900 tickets numÃ©rotÃ©s</p>
           </div>
-          <p class="infos-note relative mt-10 max-w-md text-lg opacity-80">
-            Des sessions d'une heure. Chaque ticket ouvre un créneau précis.
+          <p class="relative mt-10 max-w-lg text-lg leading-relaxed opacity-85" data-lines>
+            Chaque session dure une heure. Votre ticket, numÃ©rotÃ© de 1 Ã  900, vous rÃ©serve un crÃ©neau prÃ©cis et une place dans l'Ã©quipe qui affrontera le tansu.
           </p>
         </div>
+        <div class="panel-dim" aria-hidden="true"></div>
       </section>
 
-      <!-- RÉSERVER -->
-      <section id="reserver" class="relative z-10 bg-fond px-5 md:px-10 py-[24vh] text-center overflow-hidden">
-        <p class="res-kanji font-jp font-bold text-rouge leading-none text-[38vw] md:text-[22vw] opacity-90 select-none" aria-hidden="true">家具</p>
-        <h2 class="reveal mt-4 text-[11vw] md:text-[6vw] font-semibold uppercase leading-[.92] tracking-[-.045em]">
-          Prêt à ouvrir le tansu ?
-        </h2>
-        <p class="reveal mt-6 text-lg opacity-70">Les réservations ouvrent bientôt.</p>
-        <a href="#niveaux" class="reveal mt-10 inline-block bg-vert text-encre px-8 py-4 font-mono text-sm uppercase hover:bg-paper transition">
-          Être prévenu
-        </a>
-      </section>
+      <!-- RÃ‰SERVER + pied de page -->
+      <div class="panel z-[5] relative bg-fond">
+        <section id="reserver" class="px-5 md:px-10 py-[22vh] text-center">
+          <p class="font-jp font-bold leading-none text-[34vw] md:text-[20vw] select-none" aria-hidden="true" data-chars>å®¶å…·</p>
+          <h2 class="mt-6 text-[11vw] md:text-[6vw] font-semibold uppercase leading-[.92] tracking-[-.045em]" data-chars>
+            PrÃªt Ã  ouvrir le tansu ?
+          </h2>
+          <p class="mx-auto mt-6 max-w-md text-lg leading-relaxed opacity-70" data-lines>
+            Les rÃ©servations ouvriront bientÃ´t. Laissez-nous votre adresse pour faire partie des premiers Ã  choisir votre crÃ©neau.
+          </p>
+          <a href="#niveaux" class="mt-10 inline-block bg-vert text-encre px-8 py-4 font-mono text-sm uppercase" data-roll>ÃŠtre prÃ©venu</a>
+        </section>
+
+        <footer class="border-t border-current/15 px-5 md:px-10 py-10 grid gap-8 md:grid-cols-3 md:items-end">
+          <div class="leading-none">
+            <span class="block font-jp font-bold text-3xl">å®¶å…·</span>
+            <span class="block font-serif font-light text-3xl -mt-1">kagu</span>
+          </div>
+          <p class="font-mono text-xs uppercase opacity-60">10e anniversaire<br />Paris 16e</p>
+          <p class="font-mono text-xs uppercase opacity-60 md:text-right">48.862725<br />2.287592</p>
+        </footer>
+      </div>
     </main>
 
-    <footer class="relative z-10 bg-fond border-t border-current/15 px-5 md:px-10 py-10 grid gap-8 md:grid-cols-3 md:items-end">
-      <div class="leading-none">
-        <span class="block font-jp font-bold text-3xl">家具</span>
-        <span class="block font-serif font-light text-3xl -mt-1">kagu</span>
-      </div>
-      <p class="font-mono text-xs uppercase opacity-60">10e anniversaire<br />Paris 16e</p>
-      <p class="font-mono text-xs uppercase opacity-60 md:text-right">48.862725<br />2.287592</p>
-    </footer>
-
-    <!-- Sélecteur de fond (pour tester) -->
+    <!-- SÃ©lecteur de fond (pour tester) -->
     <div class="fixed right-3 top-1/2 -translate-y-1/2 z-50 flex flex-col gap-2 rounded-full bg-black/40 backdrop-blur px-2 py-2" aria-label="Choix du fond">
       <button data-set-theme="noir" class="w-6 h-6 rounded-full bg-[#1B1B1B] ring-1 ring-white/40" title="#1B1B1B"></button>
       <button data-set-theme="gris" class="w-6 h-6 rounded-full bg-[#434343] ring-1 ring-white/40" title="#434343"></button>
@@ -176,11 +172,13 @@ const niveaux = [
       import Lenis from 'lenis';
       import gsap from 'gsap';
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
+      import { SplitText } from 'gsap/SplitText';
 
-      gsap.registerPlugin(ScrollTrigger);
+      gsap.registerPlugin(ScrollTrigger, SplitText);
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const EASE = 'expo.out';
 
-      // Sélecteur de fond
+      // SÃ©lecteur de fond
       document.querySelectorAll<HTMLButtonElement>('[data-set-theme]').forEach((b) => {
         b.addEventListener('click', () => {
           const t = b.dataset.setTheme!;
@@ -195,7 +193,16 @@ const niveaux = [
         t.addEventListener('click', () => t.classList.toggle('is-flipped'));
       });
 
-      // Défilement fluide + liens d'ancre
+      // Effet roll : chaque caractÃ¨re existe en double, le second arrive par le bas
+      document.querySelectorAll<HTMLElement>('[data-roll]').forEach((el) => {
+        const text = el.textContent!.trim();
+        const layer = (cls: string) =>
+          `<span class="${cls}">` + [...text].map((c, i) => `<span class="roll-c" style="--i:${i}">${c}</span>`).join('') + '</span>';
+        el.setAttribute('aria-label', text);
+        el.innerHTML = `<span class="roll" aria-hidden="true">${layer('roll-a')}${layer('roll-b')}</span>`;
+      });
+
+      // DÃ©filement fluide + liens d'ancre
       let lenis: Lenis | null = null;
       if (!reduce) {
         lenis = new Lenis({ lerp: 0.09 });
@@ -212,74 +219,87 @@ const niveaux = [
         });
       });
 
-      if (reduce) {
-        document.querySelector<HTMLElement>('.hanko')!.style.clipPath = 'none';
-      } else {
-        // Entrée
-        gsap.timeline({ defaults: { ease: 'expo.out' } })
-          .from('.h-img', { scale: 1.15, duration: 2.4 }, 0)
-          .from('.split-char', { yPercent: 110, duration: 1.4, stagger: 0.035 }, 0.2)
-          .from('.h-accroche', { opacity: 0, y: 20, duration: 1.2 }, 0.9);
+      // Niveaux : la hauteur du bloc = la distance Ã  parcourir Ã  l'horizontale
+      const niv = document.querySelector<HTMLElement>('.niv')!;
+      const track = document.querySelector<HTMLElement>('.niv-track')!;
+      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
 
-        // Hero : parallaxe de l'image, le titre remonte plus vite
+      // Panneaux : chacun reste collÃ© quand son bas atteint le bas de l'Ã©cran,
+      // le suivant vient se poser dessus comme un tiroir qu'on referme
+      const panels = gsap.utils.toArray<HTMLElement>('.panel');
+      const layout = () => {
+        niv.style.height = window.innerHeight + dist() + 'px';
+        panels.forEach((p) => (p.style.top = Math.min(0, window.innerHeight - p.offsetHeight) + 'px'));
+      };
+      layout();
+      ScrollTrigger.addEventListener('refreshInit', layout);
+
+      if (!reduce) document.fonts.ready.then(() => {
+        // EntrÃ©e du hero : lettres masquÃ©es qui montent
+        const title = SplitText.create('.h-title', { type: 'chars', mask: 'chars' });
+        const accroche = SplitText.create('.h-accroche', { type: 'lines', mask: 'lines' });
+        gsap.timeline({ defaults: { ease: EASE } })
+          .from('.h-img', { scale: 1.15, duration: 2.4 }, 0)
+          .from(title.chars, { yPercent: 110, duration: 1.4, stagger: 0.035 }, 0.2)
+          .from(accroche.lines, { yPercent: 110, duration: 1.2, stagger: 0.1 }, 0.8);
+
+        // Le titre remonte plus vite que l'image
+        gsap.to(".h-content", {
+          yPercent: -35, ease: "none",
+          scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true },
+        });
+
+        // Parallaxe : l'image descend moins vite que la page
         gsap.to('.h-img', {
           yPercent: 18, ease: 'none',
           scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
         });
-        gsap.to('.h-content', {
-          yPercent: -30, opacity: 0, ease: 'none',
-          scrollTrigger: { trigger: '#hero', start: 'top top', end: '55% top', scrub: true },
+
+        // Transition unique : le panneau du dessous recule et s'assombrit
+        panels.forEach((p, i) => {
+          const next = panels[i + 1];
+          if (!next) return;
+          const tl = gsap.timeline({ scrollTrigger: { trigger: next, start: 'top bottom', end: 'top top', scrub: true } });
+          tl.to(p.querySelector('.panel-dim'), { opacity: 0.75, ease: 'none' }, 0);
+          const scale = p.querySelector('.panel-scale');
+          if (scale) tl.to(scale, { scale: 0.94, yPercent: -4, ease: 'none' }, 0);
         });
 
-        // Transition 1 : le hero reste en place, recule et s'assombrit sous « Le jeu »
-        ScrollTrigger.create({ trigger: '#hero', start: 'bottom bottom', end: '+=100%', pin: true, pinSpacing: false });
-        gsap.timeline({ scrollTrigger: { trigger: '#jeu', start: 'top bottom', end: 'top top', scrub: true } })
-          .to('.h-inner', { scale: 0.9, ease: 'none' }, 0)
-          .to('.h-dim', { opacity: 0.85, ease: 'none' }, 0);
-
-        // Le jeu : mots révélés au scroll
-        gsap.fromTo('.intro-w',
-          { opacity: 0.15 },
-          { opacity: 1, ease: 'none', stagger: 0.1,
-            scrollTrigger: { trigger: '.intro-text', start: 'top 80%', end: 'bottom 50%', scrub: true } });
-
-        // Transition 2 : la section Niveaux s'ouvre comme un tiroir (fente horizontale)
-        gsap.fromTo('.niv',
-          { clipPath: 'inset(46% 6% 46% 6%)' },
-          { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-            scrollTrigger: { trigger: '.niv', start: 'top bottom', end: 'top top', scrub: true } });
-
-        // Niveaux : défilement horizontal des tickets
-        const track = document.querySelector<HTMLElement>('.niv-track')!;
-        const dist = () => track.scrollWidth - window.innerWidth;
+        // Niveaux : dÃ©filement horizontal
         gsap.to(track, {
           x: () => -dist(), ease: 'none',
-          scrollTrigger: { trigger: '.niv', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: niv, start: 'top top', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true },
         });
-        gsap.utils.toArray<HTMLElement>('.niv-card .ticket').forEach((t, i) => {
-          gsap.from(t, { rotate: i % 2 ? 8 : -8, ease: 'none',
-            scrollTrigger: { trigger: '.niv', start: 'top top', end: () => '+=' + dist(), scrub: true } });
-        });
-
-        // Transition 3 : tampon hanko, le cercle rouge s'ouvre depuis le centre
-        gsap.timeline({ scrollTrigger: { trigger: '.infos', start: 'top top', end: '+=120%', pin: true, scrub: 1 } })
-          .to('.hanko', { clipPath: 'circle(75% at 50% 50%)', ease: 'power2.in', duration: 1 })
-          .from('.infos-lines > p', { yPercent: 60, opacity: 0, stagger: 0.15, duration: 0.6 }, 0.55)
-          .from('.infos-note', { opacity: 0, duration: 0.4 }, 0.9);
-
-        // Réserver : le kanji monte plus lentement que le texte
-        gsap.from('.res-kanji', {
-          yPercent: 30, scale: 0.85, ease: 'none',
-          scrollTrigger: { trigger: '#reserver', start: 'top bottom', end: 'center center', scrub: true },
-        });
-
-        gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
-          gsap.from(el, {
-            y: 40, opacity: 0, duration: 1.1, ease: 'expo.out',
-            scrollTrigger: { trigger: el, start: 'top 88%' },
+        // Le nom du niveau roule quand sa carte arrive au centre
+        gsap.utils.toArray<HTMLElement>('[data-roll-auto]').forEach((el, i) => {
+          ScrollTrigger.create({
+            trigger: niv, start: () => `top+=${(dist() * (i + 1)) / 3.2} top`,
+            onEnter: () => el.querySelector('.roll')!.classList.add('is-rolling'),
+            onLeaveBack: () => el.querySelector('.roll')!.classList.remove('is-rolling'),
           });
         });
-      }
+
+        // Textes : masque de bas en haut, par lignes ou par lettres
+        document.querySelectorAll<HTMLElement>('[data-lines]').forEach((el) => {
+          SplitText.create(el, {
+            type: 'lines', mask: 'lines', autoSplit: true,
+            onSplit: (self) => gsap.from(self.lines, {
+              yPercent: 110, duration: 1.2, stagger: 0.08, ease: EASE,
+              scrollTrigger: { trigger: el, start: 'top 88%' },
+            }),
+          });
+        });
+        document.querySelectorAll<HTMLElement>('[data-chars]').forEach((el) => {
+          SplitText.create(el, {
+            type: 'words,chars', mask: 'chars', autoSplit: true,
+            onSplit: (self) => gsap.from(self.chars, {
+              yPercent: 110, duration: 1.1, stagger: 0.018, ease: EASE,
+              scrollTrigger: { trigger: el, start: 'top 88%' },
+            }),
+          });
+        });
+        ScrollTrigger.refresh();
+      });
     </script>
   </body>
 </html>

@@ -50,7 +50,7 @@ body {
   font-family: var(--font-jp);
   font-weight: 700;
   font-size: 11px;
-  color: var(--color-rouge);
+  color: currentColor;
 }
 }
 
@@ -68,6 +68,16 @@ body {
 /* Titre découpé en lettres, révélées depuis un masque */
 .split-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
 .split-char { display: inline-block; will-change: transform; }
+
+/* Effet « roll » : les caractères montent d un cran, leur double arrive par le bas */
+.roll { display: inline-flex; position: relative; overflow: hidden; vertical-align: top; }
+.roll-b { position: absolute; left: 0; top: 100%; display: inline-flex; }
+.roll-c { display: inline-block; line-height: 1.25; white-space: pre; transition: transform .55s cubic-bezier(.7,0,.2,1); transition-delay: calc(var(--i) * 18ms); }
+.roll:hover .roll-c, .roll.is-rolling .roll-c, a:hover > .roll .roll-c, button:hover > .roll .roll-c { transform: translateY(-100%); }
+
+/* Panneaux empilés : chaque section se pose sur la précédente */
+.panel { position: sticky; }
+.panel-dim { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 5; }
 
 /* Tickets : retournement recto / verso */
 .ticket { perspective: 1200px; }
