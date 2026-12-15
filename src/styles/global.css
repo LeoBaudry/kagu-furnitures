@@ -70,7 +70,7 @@ body {
 .split-char { display: inline-block; will-change: transform; }
 
 /* Effet « roll » : les caractères montent d un cran, leur double arrive par le bas */
-.roll { display: inline-flex; position: relative; overflow: hidden; vertical-align: top; }
+.roll { display: inline-flex; white-space: nowrap; position: relative; overflow: hidden; vertical-align: top; }
 .roll-b { position: absolute; left: 0; top: 100%; display: inline-flex; }
 .roll-c { display: inline-block; line-height: 1.25; white-space: pre; transition: transform .55s cubic-bezier(.7,0,.2,1); transition-delay: calc(var(--i) * 18ms); }
 .roll:hover .roll-c, .roll.is-rolling .roll-c, a:hover > .roll .roll-c, button:hover > .roll .roll-c { transform: translateY(-100%); }
@@ -90,9 +90,42 @@ body {
 @media (hover: hover) {
   .ticket:hover .ticket-inner { transform: rotateY(180deg); }
 }
-.ticket-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.ticket-face { filter: drop-shadow(0 22px 30px rgba(0,0,0,.35)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .ticket-face.back { position: absolute; inset: 0; transform: rotateY(180deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .ticket-inner { transition: none; }
 }
+
+/* Fleurs de fond : blanches sur fond sombre, encre sur fond clair */
+:root[data-theme="blanc"] .ink-w { filter: brightness(0); }
+.ink-dark { filter: brightness(0); }
+:root[data-theme="blanc"] .ink-dark { filter: none; mix-blend-mode: screen; }
+
+/* Texture papier washi : fibres longues, en plus du grain */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 59;
+  opacity: .22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.004 .09' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.6 -.55'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  background-size: 600px 600px;
+}
+
+/* Logo : bascule en perspective (\ /) */
+.logo-wrap { perspective: 700px; }
+.logo { display: block; transform-origin: 50% 0%; will-change: transform; backface-visibility: hidden; }
+
+/* Menu commode */
+.drawer { visibility: hidden; box-shadow: 0 -12px 30px rgba(0,0,0,.18); }
+.drawer-fleur { mix-blend-mode: soft-light; opacity: .55; }
+.drawer.bg-paper .drawer-fleur, .drawer.bg-vert .drawer-fleur { filter: brightness(0); mix-blend-mode: multiply; opacity: .12; }
+.drawer-handle { transform-origin: 50% 8%; transition: transform .6s cubic-bezier(.3,1.6,.5,1); }
+@media (hover: hover) {
+  .menu.is-open .drawer:hover .drawer-handle { transform: rotate(-14deg) translateY(4px); }
+}
+.menu-btn.is-open .menu-label-in { transform: translateY(-50%); }
+.menu-btn.is-open .menu-ico { transform: rotate(180deg); }
