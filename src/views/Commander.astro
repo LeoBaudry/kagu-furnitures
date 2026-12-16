@@ -2,10 +2,16 @@
 import Base from '../layouts/Base.astro';
 import Fleur from '../components/Fleur.astro';
 import { meublesEn, categories as cats } from '../data/meubles-i18n';
+import { Picture, getImage } from 'astro:assets';
 import type { Lang } from '../i18n';
+import { meuble as meubleImg } from '../images';
 
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
-const meubles = meublesEn(lang);
+const meubles = await Promise.all(meublesEn(lang).map(async (m) => ({
+  ...m,
+  // Grande image pour la fiche détail, chargée au clic
+  imageFiche: (await getImage({ src: meubleImg(m.image), width: 1000, format: 'webp' })).src,
+})));
 const categories = ['Tout', ...new Set(meubles.map((m) => m.categorie))];
 const T = {
   fr: {
@@ -83,9 +89,9 @@ const T = {
           <li class="carte" data-categorie={m.categorie}>
             <button type="button" class="group block w-full text-left" data-slug={m.slug} aria-haspopup="dialog">
               <span class="visuel relative block aspect-[4/5] overflow-hidden bg-[#F4F3EF]">
-                <img src={`/images/meubles/${m.image}.webp`} alt={m.nom} loading="lazy" class={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.05] ${m.imageOuvert ? 'group-hover:opacity-0' : ''}`} />
+                <Picture src={meubleImg(m.image)} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 92vw" alt={m.nom} loading="lazy" class={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.05] ${m.imageOuvert ? 'group-hover:opacity-0' : ''}`} />
                 {m.imageOuvert && (
-                  <img src={`/images/meubles/${m.imageOuvert}.webp`} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-[.96] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:opacity-100 group-hover:scale-[1.05]" />
+                  <Picture src={meubleImg(m.imageOuvert)} formats={['avif', 'webp']} widths={[400, 700, 1000]} sizes="(min-width: 1024px) 31vw, (min-width: 768px) 48vw, 92vw" alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-[.96] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:opacity-100 group-hover:scale-[1.05]" />
                 )}
                 <span class="absolute right-4 bottom-4 font-mono text-[10px] uppercase bg-encre text-paper px-3 py-2 translate-y-[220%] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:translate-y-0">{T.voir}</span>
               </span>
@@ -136,7 +142,7 @@ const T = {
 <script>
   import { gsap, ScrollTrigger, lenis, reduce } from '../scripts/smooth';
 
-  type Meuble = { slug: string; image: string; nom: string; jp: string; categorie: string; categorieLabel: string; materiau: string; dimensions: string; prixTexte: string; description: string };
+  type Meuble = { slug: string; image: string; imageFiche: string; nom: string; jp: string; categorie: string; categorieLabel: string; materiau: string; dimensions: string; prixTexte: string; description: string };
   const data: Meuble[] = JSON.parse(document.getElementById('meubles-data')!.textContent!);
 
   // Filtres : les cartes sortent par un masque vers le haut, les nouvelles entrent par le bas
@@ -205,7 +211,7 @@ const T = {
   const ouvrir = (btn: HTMLElement) => {
     const m = data.find((d) => d.slug === btn.dataset.slug)!;
     const img = $('.fiche-forme') as HTMLImageElement;
-    img.src = `/images/meubles/${m.image}.webp`;
+    img.src = m.imageFiche;
     img.alt = m.nom;
     $('.fiche-jp').textContent = m.jp;
     $('.fiche-cat').textContent = m.categorieLabel;

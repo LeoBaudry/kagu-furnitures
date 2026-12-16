@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Fleur from '../components/Fleur.astro';
+import { Image } from 'astro:assets';
 import { lien, locales, type Lang } from '../i18n';
+import { fleur } from '../images';
 
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const loc = locales[lang];
@@ -118,8 +120,8 @@ const niveaux = ['facile', 'moyen', 'difficile'].map((id, i) => ({ id, nom: T.ni
     <div class="cband absolute inset-0 bg-vert"></div>
     <div class="cband absolute inset-0 bg-paper"></div>
     <div class="cband absolute inset-0 bg-rouge overflow-hidden" data-tone="rouge">
-      <img src="/images/fleur-branche.webp" alt="" class="absolute left-[-20%] bottom-[-20%] w-[90%] md:w-[40%] mix-blend-soft-light opacity-75" />
-      <img src="/images/fleur-lys-bouquet.webp" alt="" class="absolute right-[-6%] top-[-6%] w-[60%] md:w-[24%] mix-blend-soft-light opacity-60" />
+      <Image src={fleur('branche')} widths={[400, 850]} sizes="(min-width: 768px) 40vw, 90vw" alt="" class="absolute left-[-20%] bottom-[-20%] w-[90%] md:w-[40%] mix-blend-soft-light opacity-75" />
+      <Image src={fleur('lys-bouquet')} widths={[400, 850]} sizes="(min-width: 768px) 24vw, 60vw" alt="" class="absolute right-[-6%] top-[-6%] w-[60%] md:w-[24%] mix-blend-soft-light opacity-60" />
     </div>
     <div class="relative h-full overflow-y-auto text-paper grid md:grid-cols-2 items-center gap-10 px-5 md:px-10 pt-24 pb-28 md:py-0" data-lenis-prevent>
       <div class="flex justify-center">

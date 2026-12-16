@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Fleur from '../components/Fleur.astro';
+import { Image } from 'astro:assets';
 import { lien, type Lang } from '../i18n';
+import { fleur } from '../images';
 
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const T = {
@@ -65,7 +67,7 @@ const T = {
   <!-- HERO : affiche rouge, grand lys en parallaxe, une phrase -->
   <section id="hero" class="panel relative h-[140svh] bg-rouge text-paper" data-tone="rouge">
     <div class="h-koi absolute right-[-20%] md:right-[5%] top-[6%] w-[80vw] md:w-[30vw]">
-      <img src="/images/fleur-lys-bouquet.webp" alt="" class="w-full h-auto mix-blend-soft-light opacity-40" fetchpriority="high" />
+      <Image src={fleur('lys-bouquet')} widths={[400, 850]} sizes="(min-width: 768px) 30vw, 80vw" alt="" class="w-full h-auto mix-blend-soft-light opacity-40" loading="eager" fetchpriority="high" />
     </div>
 
     <div class="h-content relative h-svh flex items-center justify-center text-center px-5">

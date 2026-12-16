@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
 import Menu from '../components/Menu.astro';
+import { Image } from 'astro:assets';
 import { langs, lien, decouper, nomsLangues, type Lang } from '../i18n';
+import { fleur } from '../images';
+import koiFooter from '../assets/illus/koi-footer.webp';
 
 interface Props { title: string; description?: string; footer?: boolean; menu?: boolean; lang?: Lang }
 const { title, footer = true, menu = true, lang = 'fr' } = Astro.props;
@@ -57,7 +60,7 @@ const description = Astro.props.description ?? T.desc;
     </header>
 
     <!-- Fleur permanente, à gauche, sur tout le site -->
-    <img src="/images/fleur-branche.webp" alt="" aria-hidden="true" class="fl-perma fixed left-[-34%] md:left-[-7%] bottom-[-8%] w-[90%] md:w-[36%] z-[39] pointer-events-none select-none mix-blend-soft-light opacity-80" />
+    <Image src={fleur('branche')} widths={[400, 850]} sizes="(min-width: 768px) 36vw, 90vw" alt="" aria-hidden="true" class="fl-perma fixed left-[-34%] md:left-[-7%] bottom-[-8%] w-[90%] md:w-[36%] z-[39] pointer-events-none select-none mix-blend-soft-light opacity-80" />
 
     {menu && <Menu lang={lang} />}
 
@@ -69,7 +72,7 @@ const description = Astro.props.description ?? T.desc;
     {footer && (
       <footer class="sticky bottom-0 z-0 overflow-clip bg-nuit text-paper h-svh flex flex-col justify-between px-5 md:px-10 pt-10 pb-28 md:pb-10">
         <!-- Grande illustration fixe : deux koïs -->
-        <img src="/images/koi-footer.webp" alt="" aria-hidden="true" width="1800" height="1141" loading="lazy" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[130vw] md:w-[62vw] max-w-none pointer-events-none select-none opacity-75" />
+        <Image src={koiFooter} widths={[800, 1200, 1800]} sizes="(min-width: 768px) 62vw, 130vw" alt="" aria-hidden="true" loading="lazy" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[130vw] md:w-[62vw] max-w-none pointer-events-none select-none opacity-75" />
 
         <div class="relative flex items-start justify-between gap-8 font-mono text-xs uppercase leading-relaxed">
           <button type="button" class="haut group flex items-center gap-3 border border-paper/40 px-4 py-3 uppercase hover:bg-paper hover:text-encre transition-colors" aria-label={T.hautLabel}>

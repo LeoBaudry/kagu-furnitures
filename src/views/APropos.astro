@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Fleur from '../components/Fleur.astro';
 import Tansu3D from '../components/Tansu3D.astro';
 import Ticket from '../components/Ticket.astro';
+import { Image } from 'astro:assets';
 import { lien, type Lang } from '../i18n';
+import chouette from '../assets/illus/chouette-noire.webp';
 
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const T = {
@@ -114,7 +116,7 @@ const T = {
   <!-- LA LÉGENDE -->
   <section class="panel relative min-h-[130svh] bg-rouge text-paper px-5 md:px-10 pt-[24vh] pb-[20vh]" data-tone="rouge">
     <Fleur nom="higanbana" class="left-[40%] top-[-14%] w-[50%] md:w-[18%]" speed={-16} />
-    <img src="/images/chouette-noire.webp" alt={T.chouette} loading="lazy" class="absolute right-[-30%] md:right-[3%] top-[8%] w-[95%] md:w-[36%] mix-blend-multiply opacity-85 pointer-events-none select-none" />
+    <Image src={chouette} widths={[500, 800, 1100]} sizes="(min-width: 768px) 36vw, 95vw" alt={T.chouette} loading="lazy" class="absolute right-[-30%] md:right-[3%] top-[8%] w-[95%] md:w-[36%] mix-blend-multiply opacity-85 pointer-events-none select-none" />
     <div class="relative grid md:grid-cols-12 gap-8">
       <div class="md:col-span-7">
         <p class="label" data-lines>{T.legLabel}</p>

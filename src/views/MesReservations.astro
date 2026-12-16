@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Fleur from '../components/Fleur.astro';
 import Ticket from '../components/Ticket.astro';
 import { meublesEn } from '../data/meubles-i18n';
+import { Picture } from 'astro:assets';
 import { lien, type Lang } from '../i18n';
+import { meuble as meubleImg } from '../images';
 
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const meuble = meublesEn(lang).find((m) => m.slug === 'kodansu-makie')!;
@@ -73,7 +75,7 @@ const T = {
         <p class="label" data-lines>{T.meuble}</p>
         <div class="mt-8 flex gap-6 items-end">
           <span class="relative block w-[38vw] md:w-[14vw] aspect-[4/5] bg-paper">
-            <img src="/images/meubles/kodansu.webp" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+            <Picture src={meubleImg('kodansu')} formats={['avif', 'webp']} widths={[300, 600]} sizes="(min-width: 768px) 14vw, 38vw" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
           </span>
           <div>
             <p class="text-3xl md:text-4xl font-semibold tracking-[-.03em]">{meuble.nom}</p>

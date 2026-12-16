@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import { lien, type Lang } from '../i18n';
+import { fleur } from '../images';
 
 const { lang = 'fr' } = Astro.props as { lang?: Lang };
 const T = {
@@ -23,7 +25,7 @@ const T = {
   <section class="cx-page noscroll relative h-svh overflow-hidden grid md:grid-cols-2 bg-fond text-texte">
     <!-- Affiche -->
     <div class="relative hidden md:block h-svh bg-rouge text-paper overflow-hidden" data-tone="rouge">
-      <img src="/images/fleur-amaryllis.webp" alt="" class="cx-koi absolute left-1/2 top-[4%] w-[95%] md:w-[78%] -translate-x-1/2 mix-blend-soft-light pointer-events-none" />
+      <Image src={fleur('amaryllis')} widths={[500, 850]} sizes="40vw" alt="" class="cx-koi absolute left-1/2 top-[4%] w-[95%] md:w-[78%] -translate-x-1/2 mix-blend-soft-light pointer-events-none" />
       <p class="absolute left-5 md:left-10 bottom-8 md:bottom-10 font-jp font-bold text-[24vw] md:text-[11vw] leading-none" aria-hidden="true" data-chars>入口</p>
     </div>
 
