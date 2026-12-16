@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+import Ticket from '../components/Ticket.astro';
+import { lien, type Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const T = {
+  fr: {
+    titre: "Cadeaux | L'esprit du tansu | Kagu", label: 'Cadeaux', h1: 'Ce que le tansu rapporte',
+    intro: 'Chaque énigme résolue vous rapporte des points, imprimés sur des tickets que vous glissez dans votre poche en sortant. Et à la fin, la meilleure équipe repart avec bien plus que des points.',
+    fanTitre: 'Des points à chaque tiroir', fanTexte: "Cinq, dix ou quinze points selon la difficulté de l'énigme. Touchez un ticket pour voir son revers.",
+    pts: ['5 points', '10 points', '15 points'], dore: 'Ticket doré',
+    doreLabel: "Après l'événement", doreTitre: 'Le ticket doré',
+    dore1: "Une fois les deux semaines terminées, un seul ticket doré est remis à la meilleure équipe de tout l'événement.",
+    dore2: "C'est un cadeau en plus des points : l'équipe repart avec le tansu, le vrai, celui autour duquel tout le jeu a été construit.",
+    bonsLabel: "Bons d'achat", bonsTitre: 'Vos points en boutique',
+    bonsTexte: "Les points de toute l'équipe se cumulent et se convertissent en bons d'achat chez Kagu, valables jusqu'au 31 décembre 2027.",
+    bons: [
+      { pts: '5 points', bon: '10 € offerts', note: 'Dès 60 € d’achat' },
+      { pts: '10 points', bon: '25 € offerts', note: 'Dès 120 € d’achat' },
+      { pts: '15 points', bon: '40 € offerts', note: 'Sans minimum' },
+      { pts: 'Ticket doré', bon: 'Le tansu', note: 'Meilleure équipe' },
+    ],
+    reserver: 'Réserver une partie',
+  },
+  en: {
+    titre: 'Rewards | The spirit of the tansu | Kagu', label: 'Rewards', h1: 'What the tansu gives back',
+    intro: 'Every puzzle you solve earns you points, printed on tickets you slip into your pocket on the way out. And at the end, the best team leaves with much more than points.',
+    fanTitre: 'Points in every drawer', fanTexte: 'Five, ten or fifteen points depending on how hard the puzzle is. Tap a ticket to see its back.',
+    pts: ['5 points', '10 points', '15 points'], dore: 'Golden ticket',
+    doreLabel: 'After the event', doreTitre: 'The golden ticket',
+    dore1: 'Once the two weeks are over, a single golden ticket is given to the best team of the whole event.',
+    dore2: 'It is a gift on top of the points: the team takes home the tansu, the real one, the chest the whole game was built around.',
+    bonsLabel: 'Vouchers', bonsTitre: 'Your points in the shop',
+    bonsTexte: "The whole team's points add up and turn into Kagu vouchers, valid until 31 December 2027.",
+    bons: [
+      { pts: '5 points', bon: '€10 off', note: 'From €60 spent' },
+      { pts: '10 points', bon: '€25 off', note: 'From €120 spent' },
+      { pts: '15 points', bon: '€40 off', note: 'No minimum' },
+      { pts: 'Golden ticket', bon: 'The tansu', note: 'Best team' },
+    ],
+    reserver: 'Book a game',
+  },
+  ja: {
+    titre: '贈り物 | 箪笥の心 | Kagu', label: '贈り物', h1: '箪笥がもたらすもの',
+    intro: '謎を一つ解くごとにポイントがもらえます。ポイントはチケットに印刷され、帰りにポケットに入れて持ち帰れます。そして最後には、最優秀チームがポイント以上のものを手にします。',
+    fanTitre: '引き出しごとにポイント', fanTexte: '謎の難しさに応じて5、10、15ポイント。チケットに触れると裏面が見られます。',
+    pts: ['5ポイント', '10ポイント', '15ポイント'], dore: '金のチケット',
+    doreLabel: 'イベント終了後', doreTitre: '金のチケット',
+    dore1: '2週間の会期が終わると、イベント全体で最も優秀なチームにただ一枚の金のチケットが贈られます。',
+    dore2: 'これはポイントとは別の贈り物です。チームは箪笥を持ち帰れます。ゲーム全体の舞台となった、本物の箪笥です。',
+    bonsLabel: 'お買い物券', bonsTitre: 'ポイントをお店で',
+    bonsTexte: 'チーム全員のポイントは合算され、Kagu のお買い物券に交換できます。有効期限は2027年12月31日です。',
+    bons: [
+      { pts: '5ポイント', bon: '10ユーロ割引', note: '60ユーロ以上のお買い物で' },
+      { pts: '10ポイント', bon: '25ユーロ割引', note: '120ユーロ以上のお買い物で' },
+      { pts: '15ポイント', bon: '40ユーロ割引', note: '最低金額なし' },
+      { pts: '金のチケット', bon: '箪笥', note: '最優秀チーム' },
+    ],
+    reserver: 'ゲームを予約する',
+  },
+}[lang];
+---
+
+<Base title={T.titre} lang={lang}>
+  <!-- INTRO -->
+  <section class="panel relative min-h-[115svh] bg-rouge text-paper px-5 md:px-10 pt-[26vh] pb-[18vh]" data-tone="rouge">
+    <Fleur nom="lys-bouquet" class="right-[-26%] md:right-[-2%] top-[-6%] w-[90%] md:w-[38%]" speed={-14} />
+    <Fleur nom="petunia" class="left-[-30%] md:left-[30%] bottom-[-26%] w-[100%] md:w-[36%]" speed={16} />
+    <div class="relative">
+      <p class="label" data-lines>{T.label}</p>
+      <h1 class="mt-8 titre text-[15vw] md:text-[10vw] leading-[.88]" data-chars>{T.h1}</h1>
+      <p class="mt-14 md:mt-20 md:ml-[25%] max-w-2xl text-[5.6vw] md:text-[2.2vw] leading-[1.22] tracking-[-.01em]" data-lines>
+        {T.intro}
+      </p>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- TICKETS POINTS EN ÉVENTAIL -->
+  <section class="fan panel relative h-[180svh] bg-fond text-texte" data-tone="fond">
+    <div class="sticky top-0 h-svh overflow-hidden flex flex-col">
+      <Fleur nom="primevere" class="right-[-20%] md:right-[2%] bottom-[-10%] w-[70%] md:w-[26%]" speed={10} />
+      <div class="relative px-5 md:px-10 pt-24 md:pt-28 grid md:grid-cols-12 gap-6">
+        <h2 class="md:col-span-6 titre text-[11vw] md:text-[5vw]" data-chars>{T.fanTitre}</h2>
+        <p class="md:col-span-4 md:col-start-9 max-w-sm text-lg leading-relaxed opacity-70 md:self-end" data-lines>
+          {T.fanTexte}
+        </p>
+      </div>
+      <div class="fan-stage relative flex-1 flex items-center justify-center">
+        {[
+          { id: '5', nom: T.pts[0] },
+          { id: '10', nom: T.pts[1] },
+          { id: '15', nom: T.pts[2] },
+        ].map((t) => (
+          <div class="fan-item absolute w-[34vw] md:w-[14vw] max-w-[260px]">
+            <Ticket lang={lang} id={t.id} nom={t.nom} class="fan-ticket w-full" />
+          </div>
+        ))}
+        <div class="fan-item absolute w-[34vw] md:w-[14vw] max-w-[260px]">
+          <div class="ticket-gold relative">
+            <img class="ticket-face" src="/images/tickets/t-dore.webp" alt={T.dore} width="640" height="1065" loading="lazy" />
+            <span class="gold-shine" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- LE TICKET DORÉ -->
+  <section class="panel relative min-h-[125svh] bg-alt text-alt-texte px-5 md:px-10 pt-[22vh] pb-[18vh]" data-tone="alt">
+    <Fleur nom="lys-2" class="left-[36%] top-[-12%] w-[56%] md:w-[20%]" speed={-14} />
+    <Fleur nom="lys-bouquet" class="right-[-20%] md:right-[-4%] bottom-[-12%] w-[70%] md:w-[30%]" speed={14} />
+    <div class="relative grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-5 flex justify-center order-2 md:order-1">
+        <div class="secret-ticket ticket-gold relative w-[58vw] md:w-[24vw] max-w-[380px]">
+          <img class="ticket-face" src="/images/tickets/t-dore.webp" alt={T.dore} width="640" height="1065" loading="lazy" />
+          <span class="gold-shine" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="md:col-span-7 order-1 md:order-2">
+        <p class="label" data-lines>{T.doreLabel}</p>
+        <h2 class="mt-8 titre text-[12vw] md:text-[6vw]" data-chars>{T.doreTitre}</h2>
+        <p class="mt-10 text-[5.4vw] md:text-[2vw] leading-[1.25] tracking-[-.01em]" data-lines>
+          {T.dore1}
+        </p>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed opacity-70" data-lines>
+          {T.dore2}
+        </p>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- BONS D'ACHAT -->
+  <section class="panel relative min-h-[115svh] bg-vert text-encre px-5 md:px-10 pt-[22vh] pb-[18vh]" data-tone="vert">
+    <Fleur nom="petunia" class="right-[-30%] md:right-[-6%] top-[-10%] w-[100%] md:w-[40%]" speed={-12} />
+    <div class="relative grid md:grid-cols-12 gap-8">
+      <p class="label md:col-span-3 self-start mt-3" data-lines>{T.bonsLabel}</p>
+      <div class="md:col-span-9">
+        <h2 class="titre text-[12vw] md:text-[6vw]" data-chars>{T.bonsTitre}</h2>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed opacity-75" data-lines>
+          {T.bonsTexte}
+        </p>
+        <ul class="mt-14 border-t border-current/25">
+          {T.bons.map((b) => (
+            <li class="grid grid-cols-2 md:grid-cols-9 gap-4 md:gap-8 py-6 md:py-8 border-b border-current/25 items-end">
+              <p class="md:col-span-3 font-mono text-xs md:text-sm uppercase" data-lines>{b.pts}</p>
+              <p class="md:col-span-4 text-[7vw] md:text-[3.4vw] font-semibold leading-none tracking-[-.03em] col-span-2 order-first md:order-none" data-chars>{b.bon}</p>
+              <p class="md:col-span-2 font-mono text-xs uppercase opacity-70 text-right" data-lines>{b.note}</p>
+            </li>
+          ))}
+        </ul>
+        <a href={lien(lang, '/reserver')} class="mt-14 inline-block bg-encre text-paper px-8 py-4 font-mono text-sm uppercase"><span data-roll>{T.reserver}</span></a>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+</Base>
+
+<style is:global>
+  /* Reflet qui balaie le ticket doré, découpé à la forme du ticket */
+  .gold-shine {
+    position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: url(/images/tickets/t-dore.webp) center / 100% 100% no-repeat;
+    mask: url(/images/tickets/t-dore.webp) center / 100% 100% no-repeat;
+    background: linear-gradient(105deg, transparent 35%, rgba(255, 248, 220, .65) 48%, transparent 60%) 0 0 / 300% 100% no-repeat;
+    mix-blend-mode: overlay;
+    animation: shine 4.5s cubic-bezier(.6, 0, .3, 1) infinite;
+  }
+  @keyframes shine { from { background-position: 120% 0; } 60%, to { background-position: -20% 0; } }
+  .fan-item .ticket, .fan-item .ticket-gold { transition: translate .5s cubic-bezier(.2, .7, .2, 1); }
+  @media (hover: hover) { .fan-item:hover .ticket, .fan-item:hover .ticket-gold { translate: 0 -8%; } }
+  @media (prefers-reduced-motion: reduce) { .gold-shine { animation: none; } }
+</style>
+
+<script>
+  import { gsap, reduce } from '../scripts/smooth';
+
+  // Éventail : les quatre tickets partent d'une pile et s'ouvrent au scroll
+  const items = gsap.utils.toArray<HTMLElement>('.fan-item');
+  const n = items.length;
+  const open = (i: number) => {
+    const k = i - (n - 1) / 2;
+    const wide = innerWidth >= 768;
+    return { xPercent: -50 + k * (wide ? 78 : 52), yPercent: -50 + Math.abs(k) * (wide ? 9 : 7), rotate: k * (wide ? 9 : 11) };
+  };
+  items.forEach((el, i) => gsap.set(el, { left: '50%', top: '50%', zIndex: i, ...open(i) }));
+
+  if (!reduce) {
+    gsap.fromTo(items,
+      { xPercent: -50, yPercent: (i: number) => -50 - i * 2, rotate: (i: number) => (i - 1.5) * 2 },
+      {
+        xPercent: (i: number) => open(i).xPercent, yPercent: (i: number) => open(i).yPercent, rotate: (i: number) => open(i).rotate,
+        ease: 'power2.inOut', stagger: 0.04,
+        scrollTrigger: { trigger: '.fan', start: 'top 60%', end: 'bottom bottom', scrub: 1, invalidateOnRefresh: true },
+      });
+
+    // Le ticket doré du tiroir secret suit légèrement la souris
+    const secret = document.querySelector<HTMLElement>('.secret-ticket')!;
+    gsap.set(secret, { transformPerspective: 900 });
+    const rx = gsap.quickTo(secret, 'rotateX', { duration: 0.8, ease: 'power3.out' });
+    const ry = gsap.quickTo(secret, 'rotateY', { duration: 0.8, ease: 'power3.out' });
+    secret.parentElement!.addEventListener('pointermove', (e) => {
+      const r = secret.getBoundingClientRect();
+      ry(((e.clientX - r.left) / r.width - 0.5) * 22);
+      rx(-((e.clientY - r.top) / r.height - 0.5) * 16);
+    });
+    secret.parentElement!.addEventListener('pointerleave', () => { rx(0); ry(0); });
+    gsap.from(secret, {
+      yPercent: 30, rotate: -8, duration: 1.6, ease: 'expo.out',
+      scrollTrigger: { trigger: secret, start: 'top 90%' },
+    });
+  }
+</script>

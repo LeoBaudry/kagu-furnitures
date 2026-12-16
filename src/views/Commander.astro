@@ -1,0 +1,255 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+import { meublesEn, categories as cats } from '../data/meubles-i18n';
+import type { Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const meubles = meublesEn(lang);
+const categories = ['Tout', ...new Set(meubles.map((m) => m.categorie))];
+const T = {
+  fr: {
+    titre: 'Commander | Kagu', bandeauLabel: 'Information vente', fermerBandeau: 'Fermer le bandeau',
+    bandeau: "Du 10 au 23 avril 2027, la vente est en pause pendant l'escape game. Vos commandes deviennent des réservations, traitées dès le 24 avril.",
+    label: 'Commander', h1: 'La boutique',
+    intro: "Douze pièces anciennes, choisies pour les dix ans de Kagu. Pendant l'événement, chaque commande réserve le meuble à votre nom, sans débit immédiat.",
+    filtrer: 'Filtrer par catégorie', pieces: 'pièces', voir: 'Voir la pièce',
+    credit: 'Photos : Los Angeles County Museum of Art et Wikimedia Commons, domaine public.',
+    fermer: 'Fermer', materiau: 'Matériau', dimensions: 'Dimensions', prix: 'Prix', reserver: 'Réserver ce meuble',
+    maquette: "Maquette : aucune commande n'est enregistrée.", ok: "C'est réservé.",
+    okTexte: 'Le meuble est mis de côté à votre nom. Nous vous contacterons à partir du 24 avril pour finaliser la commande et la livraison.',
+  },
+  en: {
+    titre: 'Shop | Kagu', bandeauLabel: 'Sales notice', fermerBandeau: 'Close the banner',
+    bandeau: 'From 10 to 23 April 2027, sales are paused during the escape game. Your orders become reservations, processed from 24 April.',
+    label: 'Shop', h1: 'The shop',
+    intro: "Twelve antique pieces, chosen for Kagu's tenth anniversary. During the event, every order reserves the piece in your name, with no immediate charge.",
+    filtrer: 'Filter by category', pieces: 'pieces', voir: 'View the piece',
+    credit: 'Photos: Los Angeles County Museum of Art and Wikimedia Commons, public domain.',
+    fermer: 'Close', materiau: 'Material', dimensions: 'Dimensions', prix: 'Price', reserver: 'Reserve this piece',
+    maquette: 'Mock-up: no order is recorded.', ok: "It's reserved.",
+    okTexte: 'The piece is set aside in your name. We will contact you from 24 April to finalise the order and delivery.',
+  },
+  ja: {
+    titre: 'ショップ | Kagu', bandeauLabel: '販売のお知らせ', fermerBandeau: 'お知らせを閉じる',
+    bandeau: '2027年4月10日から23日まで、脱出ゲーム開催中は販売を休止します。ご注文は予約として承り、4月24日以降に手続きいたします。',
+    label: 'ショップ', h1: 'ショップ',
+    intro: 'Kagu の10周年のために選んだ12点の古家具。イベント期間中のご注文は、即時の決済なしにお客様のお名前で家具を取り置きします。',
+    filtrer: 'カテゴリーで絞り込む', pieces: '点', voir: '詳しく見る',
+    credit: '写真：ロサンゼルス・カウンティ美術館、ウィキメディア・コモンズ（パブリックドメイン）',
+    fermer: '閉じる', materiau: '素材', dimensions: '寸法', prix: '価格', reserver: 'この家具を予約する',
+    maquette: 'モックアップ：注文は記録されません。', ok: '予約しました。',
+    okTexte: 'お客様のお名前で家具をお取り置きしました。4月24日以降、ご注文と配送の手続きのためにご連絡いたします。',
+  },
+}[lang];
+---
+
+<Base title={T.titre} lang={lang}>
+  <!-- BANDEAU : apparaît tout en haut et pousse la page vers le bas -->
+  <div class="bandeau relative z-[45] h-0 overflow-hidden bg-encre text-paper" role="region" aria-label={T.bandeauLabel}>
+    <div class="bandeau-in flex items-center gap-4 px-5 md:px-10 py-3.5">
+      <span class="font-jp font-bold text-xs text-vert" aria-hidden="true">家具</span>
+      <p class="flex-1 font-mono text-[11px] md:text-xs uppercase leading-snug">{T.bandeau}</p>
+      <button type="button" class="bandeau-fermer shrink-0 w-8 h-8 grid place-items-center -mr-2" aria-label={T.fermerBandeau}>
+        <svg class="w-3.5 h-3.5" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="boutique relative overflow-clip bg-paper text-encre" data-tone="clair">
+    <Fleur nom="amaryllis" class="right-[-30%] md:right-[-6%] top-[-4%] w-[100%] md:w-[40%]" speed={-8} />
+    <Fleur nom="lys-bouquet" class="right-[10%] top-[55%] w-[60%] md:w-[24%]" speed={8} />
+
+    <!-- INTRO -->
+    <header class="relative px-5 md:px-10 pt-[22vh] pb-16 md:pb-20">
+      <p class="label" data-lines>{T.label}</p>
+      <h1 class="mt-8 titre text-[16vw] md:text-[9vw] leading-[.88]" data-chars>{T.h1}</h1>
+      <p class="mt-10 md:ml-[25%] max-w-2xl text-[5.2vw] md:text-[1.8vw] leading-[1.3] tracking-[-.01em]" data-lines>
+        {T.intro}
+      </p>
+    </header>
+
+    <!-- GRILLE FILTRABLE -->
+    <section class="relative px-5 md:px-10 pb-[16vh]">
+      <div class="flex flex-wrap items-center gap-2 md:gap-3 border-t border-encre/15 pt-6" role="group" aria-label={T.filtrer}>
+        {categories.map((c, i) => (
+          <button type="button" class="chip px-5 py-2.5 rounded-full font-mono text-xs uppercase" data-filtre={c} aria-pressed={i === 0 ? 'true' : 'false'}>{cats[c][lang]}</button>
+        ))}
+        <p class="ml-auto font-mono text-xs uppercase opacity-60"><span class="compte">{meubles.length}</span> {T.pieces}</p>
+      </div>
+
+      <ul class="grille mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-14">
+        {meubles.map((m) => (
+          <li class="carte" data-categorie={m.categorie}>
+            <button type="button" class="group block w-full text-left" data-slug={m.slug} aria-haspopup="dialog">
+              <span class="visuel relative block aspect-[4/5] overflow-hidden bg-[#F4F3EF]">
+                <img src={`/images/meubles/${m.image}.webp`} alt={m.nom} loading="lazy" class={`absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:scale-[1.05] ${m.imageOuvert ? 'group-hover:opacity-0' : ''}`} />
+                {m.imageOuvert && (
+                  <img src={`/images/meubles/${m.imageOuvert}.webp`} alt="" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-[.96] transition-[transform,opacity] duration-700 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:opacity-100 group-hover:scale-[1.05]" />
+                )}
+                <span class="absolute right-4 bottom-4 font-mono text-[10px] uppercase bg-encre text-paper px-3 py-2 translate-y-[220%] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:translate-y-0">{T.voir}</span>
+              </span>
+              <span class="mt-5 flex items-baseline justify-between gap-4">
+                <span class="text-xl md:text-2xl font-semibold tracking-[-.02em]" data-roll>{m.nom}</span>
+                <span class="font-mono text-sm">{m.prixTexte}</span>
+              </span>
+              <span class="block mt-1.5 font-mono text-[11px] uppercase opacity-50">{m.categorieLabel} · {m.materiau}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-16 font-mono text-[10px] uppercase opacity-40">{T.credit}</p>
+    </section>
+  </div>
+
+  <!-- PANNEAU DÉTAIL -->
+  <div class="fiche-voile fixed inset-0 z-[78] bg-black/55 opacity-0 pointer-events-none" aria-hidden="true"></div>
+  <aside class="fiche fixed top-0 right-0 z-[79] h-full w-full md:w-[min(600px,46vw)] bg-paper text-encre overflow-y-auto" style="transform:translateX(100%)" role="dialog" aria-modal="true" aria-labelledby="fiche-nom" data-lenis-prevent inert>
+    <button type="button" class="fiche-fermer absolute right-5 top-5 z-10 font-mono text-xs uppercase bg-encre text-paper px-4 py-2.5"><span data-roll>{T.fermer}</span></button>
+    <div class="fiche-visuel relative aspect-[4/3.4] overflow-hidden bg-[#F4F3EF]">
+      <span class="fiche-jp absolute left-5 top-4 font-jp font-bold text-[18vw] md:text-[6vw] leading-none text-encre/[.06]"></span>
+      <img class="fiche-forme absolute inset-0 w-full h-full object-cover" alt="" />
+    </div>
+    <div class="p-6 md:p-10">
+      <p class="fiche-cat font-mono text-xs uppercase opacity-60"></p>
+      <h2 id="fiche-nom" class="fiche-nom mt-3 titre text-[11vw] md:text-[3.6vw]"></h2>
+      <p class="fiche-desc mt-6 text-lg leading-relaxed opacity-80"></p>
+      <dl class="mt-8 border-t border-current/20 font-mono text-xs uppercase">
+        <div class="flex justify-between gap-6 py-4 border-b border-current/20"><dt class="opacity-60">{T.materiau}</dt><dd class="fiche-mat text-right"></dd></div>
+        <div class="flex justify-between gap-6 py-4 border-b border-current/20"><dt class="opacity-60">{T.dimensions}</dt><dd class="fiche-dim text-right"></dd></div>
+        <div class="flex justify-between gap-6 py-4 border-b border-current/20"><dt class="opacity-60">{T.prix}</dt><dd class="fiche-prix text-right text-base"></dd></div>
+      </dl>
+      <div class="fiche-action mt-8">
+        <button type="button" class="fiche-reserver w-full bg-rouge text-paper px-8 py-5 font-mono text-sm uppercase"><span data-roll>{T.reserver}</span></button>
+        <p class="mt-3 font-mono text-[10px] uppercase opacity-50">{T.maquette}</p>
+      </div>
+      <div class="fiche-ok hidden mt-8 bg-vert px-6 py-6">
+        <p class="text-2xl font-semibold tracking-[-.02em]">{T.ok}</p>
+        <p class="mt-2 leading-relaxed">{T.okTexte}</p>
+      </div>
+    </div>
+  </aside>
+
+  <script type="application/json" id="meubles-data" set:html={JSON.stringify(meubles)}></script>
+</Base>
+
+<script>
+  import { gsap, ScrollTrigger, lenis, reduce } from '../scripts/smooth';
+
+  type Meuble = { slug: string; image: string; nom: string; jp: string; categorie: string; categorieLabel: string; materiau: string; dimensions: string; prixTexte: string; description: string };
+  const data: Meuble[] = JSON.parse(document.getElementById('meubles-data')!.textContent!);
+
+  // Filtres : les cartes sortent par un masque vers le haut, les nouvelles entrent par le bas
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filtre]')];
+  const cartes = [...document.querySelectorAll<HTMLElement>('.carte')];
+  const compte = document.querySelector('.compte')!;
+  const grilleEl = document.querySelector<HTMLElement>('.grille')!;
+  let filtrage = false;
+  let enAttente: HTMLButtonElement | null = null;
+  let actif = 'Tout';
+  const filtrer = (chip: HTMLButtonElement) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    if (filtrage) { enAttente = chip; return; }
+    const f = chip.dataset.filtre!;
+    if (f === actif) return;
+    actif = f;
+    const sortants = cartes.filter((c) => c.style.display !== 'none');
+    const entrants = cartes.filter((c) => f === 'Tout' || c.dataset.categorie === f);
+    const basculer = () => {
+      cartes.forEach((c) => (c.style.display = entrants.includes(c) ? '' : 'none'));
+      compte.textContent = String(entrants.length);
+    };
+    if (reduce) { basculer(); ScrollTrigger.refresh(); return; }
+    filtrage = true;
+    const tl = gsap.timeline({ onComplete: () => { filtrage = false; ScrollTrigger.refresh(); if (enAttente) { const c = enAttente; enAttente = null; filtrer(c); } } });
+    tl.to(sortants, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.45, ease: 'power3.in', stagger: 0.025 });
+    tl.add(() => {
+      const avant = grilleEl.offsetHeight;
+      basculer();
+      gsap.set(entrants, { clipPath: 'inset(100% 0% 0% 0%)' });
+      gsap.fromTo(grilleEl, { height: avant }, { height: grilleEl.offsetHeight, duration: 0.9, ease: 'expo.out', clearProps: 'height' });
+    });
+    tl.to(entrants, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'expo.out', stagger: 0.04, clearProps: 'clipPath' });
+    tl.fromTo(entrants.map((c) => c.querySelector('.visuel img')), { yPercent: 12 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.04, clearProps: 'transform' }, '<');
+  };
+  chips.forEach((chip) => chip.addEventListener('click', () => filtrer(chip)));
+
+  // Bandeau : s'ouvre en poussant la page, le logo fixe descend avec lui
+  const bandeau = document.querySelector<HTMLElement>('.bandeau')!;
+  const header = document.querySelector<HTMLElement>('body > header')!;
+  const grille = document.querySelector<HTMLElement>('.grille')!;
+  const suivre = () => {
+    const h = bandeau.getBoundingClientRect().bottom;
+    header.style.transform = `translateY(${Math.max(0, h)}px)`;
+  };
+  gsap.ticker.add(suivre);
+  gsap.to(bandeau, {
+    height: 'auto', duration: reduce ? 0 : 0.9, ease: 'expo.inOut', delay: reduce ? 0 : 0.6,
+    onComplete: () => ScrollTrigger.refresh(),
+  });
+  document.querySelector('.bandeau-fermer')!.addEventListener('click', () => {
+    gsap.to(bandeau, {
+      height: 0, duration: reduce ? 0 : 0.6, ease: 'expo.inOut',
+      onComplete: () => { bandeau.remove(); gsap.ticker.remove(suivre); header.style.transform = ''; ScrollTrigger.refresh(); },
+    });
+  });
+
+  // Panneau détail : glisse depuis la droite
+  const fiche = document.querySelector<HTMLElement>('.fiche')!;
+  const voile = document.querySelector<HTMLElement>('.fiche-voile')!;
+  const $ = (s: string) => fiche.querySelector<HTMLElement>(s)!;
+  let ouvert = false;
+  gsap.set(fiche, { x: 0, xPercent: 100 });
+  let retour: HTMLElement | null = null;
+
+  const ouvrir = (btn: HTMLElement) => {
+    const m = data.find((d) => d.slug === btn.dataset.slug)!;
+    const img = $('.fiche-forme') as HTMLImageElement;
+    img.src = `/images/meubles/${m.image}.webp`;
+    img.alt = m.nom;
+    $('.fiche-jp').textContent = m.jp;
+    $('.fiche-cat').textContent = m.categorieLabel;
+    $('.fiche-nom').textContent = m.nom;
+    $('.fiche-desc').textContent = m.description;
+    $('.fiche-mat').textContent = m.materiau;
+    $('.fiche-dim').textContent = m.dimensions;
+    $('.fiche-prix').textContent = m.prixTexte;
+    $('.fiche-action').classList.remove('hidden');
+    $('.fiche-ok').classList.add('hidden');
+    fiche.scrollTop = 0;
+    retour = btn;
+    ouvert = true;
+    fiche.inert = false;
+    voile.style.pointerEvents = 'auto';
+    lenis?.stop();
+    gsap.to(voile, { opacity: 1, duration: 0.5, ease: 'power2.out' });
+    gsap.fromTo(fiche, { xPercent: 100 }, { xPercent: 0, duration: reduce ? 0 : 0.9, ease: 'expo.out' });
+    if (!reduce) gsap.from(fiche.querySelectorAll('.fiche-forme, .fiche-nom, .fiche-desc, dl, .fiche-action'), { x: 60, duration: 1, stagger: 0.05, ease: 'expo.out', delay: 0.15 });
+    $('.fiche-fermer').focus({ preventScroll: true });
+  };
+  const fermer = () => {
+    if (!ouvert) return;
+    ouvert = false;
+    fiche.inert = true;
+    voile.style.pointerEvents = 'none';
+    gsap.to(voile, { opacity: 0, duration: 0.4 });
+    gsap.to(fiche, { xPercent: 100, duration: reduce ? 0 : 0.55, ease: 'power3.in', onComplete: () => lenis?.start() });
+    if (reduce) lenis?.start();
+    retour?.focus({ preventScroll: true });
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-slug]').forEach((b) => b.addEventListener('click', () => ouvrir(b)));
+  $('.fiche-fermer').addEventListener('click', fermer);
+  voile.addEventListener('click', fermer);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+  $('.fiche-reserver').addEventListener('click', () => {
+    $('.fiche-action').classList.add('hidden');
+    const ok = $('.fiche-ok');
+    ok.classList.remove('hidden');
+    if (!reduce) gsap.from(ok, { yPercent: 30, scale: 0.96, duration: 0.8, ease: 'expo.out' });
+  });
+</script>
+
+<style is:global>
+  html:has(.boutique) .fl-perma { display: none; }
+</style>

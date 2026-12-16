@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "kodansu-makie",
+    "nom": "Kodansu Makie",
+    "jp": "小箪笥",
+    "categorie": "Cabinets",
+    "image": "kodansu",
+    "imageOuvert": "kodansu-ouvert",
+    "materiau": "Laque noire et poudre d'or, ferrures en laiton",
+    "dimensions": "L 52 × P 34 × H 40 cm",
+    "prix": 2900,
+    "description": "Petit cabinet à deux portes laqué or. Derrière les vantaux, six tiroirs de tailles différentes, dont un qui ne s'ouvre qu'une fois les autres refermés."
+  },
+  {
+    "slug": "kodansu-oiseaux",
+    "nom": "Kodansu aux oiseaux",
+    "jp": "鳥箪笥",
+    "categorie": "Cabinets",
+    "image": "coffre-oiseaux",
+    "materiau": "Laque noire, décor d'oiseaux en makie",
+    "dimensions": "L 48 × P 26 × H 30 cm",
+    "prix": 2400,
+    "description": "Cabinet bas à porte latérale, décoré d'oiseaux et de branches fleuries. Il se pose sur une console ou au pied d'un futon."
+  },
+  {
+    "slug": "funa-dansu",
+    "nom": "Funa-dansu",
+    "jp": "船箪笥",
+    "categorie": "Coffres",
+    "image": "coffre-marine",
+    "materiau": "Zelkova et fer forgé",
+    "dimensions": "L 45 × P 42 × H 48 cm",
+    "prix": 3600,
+    "description": "Le coffre des capitaines de la mer du Japon. Lourd, bardé de fer, il gardait papiers et monnaie et flottait si le bateau coulait."
+  },
+  {
+    "slug": "funa-dansu-sado",
+    "nom": "Funa-dansu de Sado",
+    "jp": "佐渡船箪笥",
+    "categorie": "Coffres",
+    "image": "coffre-marine-2",
+    "materiau": "Kiri et zelkova, ferrures ajourées",
+    "dimensions": "L 44 × P 40 × H 46 cm",
+    "prix": 3200,
+    "description": "Version de l'île de Sado, aux ferrures découpées en motifs de vagues. Une serrure à secret ferme le petit coffre intérieur."
+  },
+  {
+    "slug": "coffre-pivoines",
+    "nom": "Coffre aux pivoines",
+    "jp": "牡丹櫃",
+    "categorie": "Coffres",
+    "image": "coffre-pivoines",
+    "materiau": "Laque rouge, pivoines dorées",
+    "dimensions": "L 60 × P 40 × H 42 cm",
+    "prix": 2700,
+    "description": "Un coffre à couvercle pour le linge de cérémonie, couvert de pivoines dorées sur fond de laque rouge."
+  },
+  {
+    "slug": "nidan-dansu",
+    "nom": "Nidan-dansu",
+    "jp": "二段箪笥",
+    "categorie": "Commodes",
+    "image": "commode-laque",
+    "materiau": "Laque noire, poignées et coins en laiton",
+    "dimensions": "L 92 × P 44 × H 52 cm",
+    "prix": 3100,
+    "description": "Une commode basse à deux tiroirs, faite pour être empilée sur une seconde. Les poignées se rabattent pour le transport."
+  },
+  {
+    "slug": "isho-dansu",
+    "nom": "Isho-dansu",
+    "jp": "衣装箪笥",
+    "categorie": "Commodes",
+    "image": "isho-dansu",
+    "materiau": "Kiri massif, ferrures en fer noirci",
+    "dimensions": "L 90 × P 42 × H 150 cm",
+    "prix": 4200,
+    "description": "La grande commode à kimonos : deux portes coulissantes en haut, sept tiroirs en dessous. Le kiri, léger et imputrescible, protège les tissus de l'humidité."
+  },
+  {
+    "slug": "kuruma-dansu",
+    "nom": "Kuruma-dansu",
+    "jp": "車箪笥",
+    "categorie": "Commodes",
+    "image": "kuruma-dansu",
+    "materiau": "Zelkova, ferrures en fer, roues en chêne",
+    "dimensions": "L 96 × P 50 × H 88 cm",
+    "prix": 3900,
+    "description": "Le tansu à roues des marchands d'Edo, qu'on poussait dehors en cas d'incendie. Une porte à lattes coulissante cache deux tiroirs."
+  },
+  {
+    "slug": "coffre-cartouche",
+    "nom": "Coffre au cartouche",
+    "jp": "彫漆櫃",
+    "categorie": "Coffres",
+    "image": "coffre-cartouche",
+    "materiau": "Laque rouge sculptée",
+    "dimensions": "L 46 × P 40 × H 44 cm",
+    "prix": 2600,
+    "description": "Un coffre à porte frontale en laque sculptée : voyageurs à dos d'âne dans un cartouche, magnolias, pivoines et papillons tout autour."
+  },
+  {
+    "slug": "table-basse-makie",
+    "nom": "Table basse Makie",
+    "jp": "蒔絵卓",
+    "categorie": "Tables",
+    "image": "table-basse",
+    "materiau": "Laque noire et or, pieds galbés",
+    "dimensions": "L 52 × P 36 × H 32 cm",
+    "prix": 1900,
+    "description": "Petite table posée au sol, pour le thé ou l'écriture. Son plateau doré montre un paysage de montagne au bord de l'eau."
+  },
+  {
+    "slug": "table-a-tiroir",
+    "nom": "Table à tiroir",
+    "jp": "堆朱卓",
+    "categorie": "Tables",
+    "image": "table-tiroir",
+    "materiau": "Laque rouge sculptée",
+    "dimensions": "L 40 × P 30 × H 46 cm",
+    "prix": 2200,
+    "description": "Une haute table d'appoint à double plateau, avec un tiroir caché sous le premier. Chaque face est sculptée de personnages dans un paysage."
+  },
+  {
+    "slug": "paravent-de-bureau",
+    "nom": "Paravent de bureau",
+    "jp": "硯屏",
+    "categorie": "Objets",
+    "image": "paravent-dragon",
+    "materiau": "Porcelaine bleu et blanc",
+    "dimensions": "L 22 × P 8 × H 20 cm",
+    "prix": 680,
+    "description": "Un petit écran qu'on posait près de la pierre à encre pour la protéger du vent. Un dragon y survole les rochers mariés de Futamigaura."
+  }
+]

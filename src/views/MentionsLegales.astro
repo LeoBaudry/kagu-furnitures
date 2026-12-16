@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const T = {
+  fr: { titre: 'Mentions légales | Kagu', label: 'Informations', h1: 'Mentions légales', blocs: [
+    { titre: 'Projet étudiant', texte: "Ce site est un projet étudiant réalisé par Léo, Arthur et Andréa. Il n'a aucune vocation commerciale." },
+    { titre: 'Marque fictive', texte: "Kagu est une marque inventée pour l'exercice. L'escape game « L'esprit du tansu », la boutique, les adresses, les prix et les réservations sont fictifs. Rien n'est vendu, aucune réservation n'est enregistrée." },
+    { titre: 'Données personnelles', texte: "Aucune donnée n'est collectée. Les formulaires de connexion et de réservation sont des maquettes : rien n'est envoyé ni conservé. Le site n'utilise pas de cookie ; il garde seulement, le temps d'un changement de page, une indication technique dans la session du navigateur pour enchaîner les animations." },
+    { titre: 'Services tiers', texte: "Les polices (Instrument Sans, JetBrains Mono, Noto Sans JP, Noto Serif) sont chargées depuis Google Fonts, qui reçoit à cette occasion l'adresse IP du visiteur." },
+    { titre: 'Crédits', texte: "Conception, design, développement, tickets et modèle 3D du tansu : Léo, Arthur et Andréa. Photos de meubles : Los Angeles County Museum of Art (domaine public) et Wikimedia Commons (« Tansu.jpg », domaine public). Animations : GSAP et Lenis. 3D : three.js." },
+    { titre: 'Contact', texte: "Pour toute question sur le projet, adressez-vous directement à l'équipe." },
+  ] },
+  en: { titre: 'Legal notice | Kagu', label: 'Information', h1: 'Legal notice', blocs: [
+    { titre: 'Student project', texte: 'This website is a student project made by Léo, Arthur and Andréa. It has no commercial purpose.' },
+    { titre: 'Fictional brand', texte: 'Kagu is a brand invented for the exercise. The escape game “The spirit of the tansu”, the shop, the addresses, the prices and the bookings are fictional. Nothing is sold and no booking is recorded.' },
+    { titre: 'Personal data', texte: 'No data is collected. The login and booking forms are mock-ups: nothing is sent or stored. The site uses no cookies; it only keeps, for the length of a page change, a technical flag in the browser session to chain the animations.' },
+    { titre: 'Third-party services', texte: "The fonts (Instrument Sans, JetBrains Mono, Noto Sans JP, Noto Serif) are loaded from Google Fonts, which receives the visitor's IP address in the process." },
+    { titre: 'Credits', texte: 'Concept, design, development, tickets and 3D model of the tansu: Léo, Arthur and Andréa. Furniture photos: Los Angeles County Museum of Art (public domain) and Wikimedia Commons (“Tansu.jpg”, public domain). Animations: GSAP and Lenis. 3D: three.js.' },
+    { titre: 'Contact', texte: 'For any question about the project, please contact the team directly.' },
+  ] },
+  ja: { titre: '法的表示 | Kagu', label: 'インフォメーション', h1: '法的表示', blocs: [
+    { titre: '学生プロジェクト', texte: 'このサイトは Léo、Arthur、Andréa による学生プロジェクトです。商業目的はありません。' },
+    { titre: '架空のブランド', texte: 'Kagu は課題のために考えられた架空のブランドです。脱出ゲーム「箪笥の心」、ショップ、住所、価格、予約はすべて架空のものです。販売は行われず、予約も記録されません。' },
+    { titre: '個人情報', texte: '個人情報は一切収集していません。ログインと予約のフォームはモックアップで、何も送信・保存されません。Cookie は使用せず、ページ移動の間だけ、アニメーションをつなぐための技術的な目印をブラウザのセッションに保存します。' },
+    { titre: '外部サービス', texte: 'フォント（Instrument Sans、JetBrains Mono、Noto Sans JP、Noto Serif）は Google Fonts から読み込まれ、その際に閲覧者の IP アドレスが Google に送信されます。' },
+    { titre: 'クレジット', texte: '企画・デザイン・開発・チケット・箪笥の3Dモデル：Léo、Arthur、Andréa。家具の写真：ロサンゼルス・カウンティ美術館（パブリックドメイン）、ウィキメディア・コモンズ（「Tansu.jpg」、パブリックドメイン）。アニメーション：GSAP、Lenis。3D：three.js。' },
+    { titre: 'お問い合わせ', texte: 'プロジェクトに関するご質問は、チームまで直接お寄せください。' },
+  ] },
+}[lang];
+---
+<Base title={T.titre} lang={lang}>
+  <section class="panel relative min-h-svh bg-fond text-texte px-5 md:px-10 pt-[24vh] pb-[16vh]" data-tone="fond">
+    <div class="relative grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-4">
+        <p class="label" data-lines>{T.label}</p>
+        <h1 class="mt-8 titre text-[13vw] md:text-[5.6vw]" data-chars>{T.h1}</h1>
+      </div>
+      <dl class="md:col-span-7 md:col-start-6 border-t border-current/20">
+        {T.blocs.map((b) => (
+          <div class="grid md:grid-cols-7 gap-3 md:gap-8 py-8 border-b border-current/20">
+            <dt class="md:col-span-2 font-mono text-xs uppercase opacity-60 pt-1">{b.titre}</dt>
+            <dd class="md:col-span-5 text-lg leading-relaxed" data-lines>{b.texte}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+</Base>

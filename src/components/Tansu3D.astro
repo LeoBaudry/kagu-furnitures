@@ -1,0 +1,108 @@
+---
+// Le tansu de l'escape game en 3D (modèle réalisé par l'équipe) : tourne avec le scroll, se manipule à la souris
+import type { Lang } from '../i18n';
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const L = {
+  fr: { label: 'Modèle 3D du tansu, à faire tourner', wait: 'Chargement du tansu…' },
+  en: { label: '3D model of the tansu, drag to rotate', wait: 'Loading the tansu…' },
+  ja: { label: '箪笥の3Dモデル（ドラッグで回転）', wait: '箪笥を読み込み中…' },
+}[lang];
+---
+<div class="tansu3d absolute inset-0" aria-label={L.label} role="img">
+  <canvas class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+  <p class="t3d-wait absolute inset-0 grid place-items-center font-mono text-xs uppercase opacity-50">{L.wait}</p>
+</div>
+
+<script>
+  import * as THREE from 'three';
+  import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+  import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+  import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+  import { gsap, ScrollTrigger, reduce } from '../scripts/smooth';
+
+  document.querySelectorAll<HTMLElement>('.tansu3d').forEach((root) => {
+    const canvas = root.querySelector('canvas')!;
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.35;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+    sun.position.set(3, 5, 4);
+    scene.add(sun);
+
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+    camera.position.set(0, 0.6, 6);
+
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableZoom = false;
+    controls.enablePan = false;
+    controls.enableDamping = true;
+    controls.minPolarAngle = Math.PI * 0.3;
+    controls.maxPolarAngle = Math.PI * 0.55;
+    // Sur écran tactile : glisser horizontalement fait tourner le meuble, glisser verticalement fait défiler la page
+    const tactile = window.matchMedia('(pointer: coarse)').matches;
+    const doigt = { y: 0, cible: 0 };
+    if (tactile) {
+      controls.enabled = false;
+      canvas.style.touchAction = 'pan-y';
+      let x0: number | null = null;
+      canvas.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+      canvas.addEventListener('pointermove', (e) => {
+        if (x0 === null) return;
+        doigt.cible += ((e.clientX - x0) / canvas.clientWidth) * Math.PI * 1.6;
+        x0 = e.clientX;
+      });
+      const fin = () => { x0 = null; };
+      canvas.addEventListener('pointerup', fin);
+      canvas.addEventListener('pointercancel', fin);
+    }
+
+    const pivot = new THREE.Group();
+    scene.add(pivot);
+
+    new GLTFLoader().load('/tansu_kagu21_LP_WoodFloor048_brule_sanslogo.glb', (gltf) => {
+      const model = gltf.scene;
+      const box = new THREE.Box3().setFromObject(model);
+      const size = box.getSize(new THREE.Vector3());
+      const center = box.getCenter(new THREE.Vector3());
+      const s = (window.innerWidth < 768 ? 2.1 : 3.1) / Math.max(size.x, size.y, size.z);
+      model.scale.setScalar(s);
+      model.position.copy(center.multiplyScalar(-s));
+      pivot.add(model);
+      root.querySelector('.t3d-wait')?.remove();
+      if (!reduce) gsap.from(pivot.rotation, { y: -1.2, duration: 2.4, ease: 'expo.out' });
+    });
+
+    // Rotation liée au scroll, en plus de la manipulation
+    const spin = { y: 0 };
+    if (!reduce) {
+      gsap.to(spin, { y: Math.PI * 0.9, ease: 'none', scrollTrigger: { trigger: root, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    }
+
+    const resize = () => {
+      const { width, height } = root.getBoundingClientRect();
+      if (!width || !height) return;
+      renderer.setSize(width, height, false);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+    };
+    new ResizeObserver(resize).observe(root);
+    resize();
+
+    // On ne dessine que lorsque le bloc est à l'écran
+    let visible = false;
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(root);
+    gsap.ticker.add(() => {
+      if (!visible) return;
+      doigt.y += (doigt.cible - doigt.y) * 0.12;
+      pivot.rotation.y += (spin.y - 0.6 + doigt.y - pivot.rotation.y) * 0.08;
+      controls.update();
+      renderer.render(scene, camera);
+    });
+    ScrollTrigger.refresh();
+  });
+</script>

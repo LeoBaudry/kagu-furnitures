@@ -1,0 +1,18 @@
+---
+// Ticket à bords dentelés, retourné au clic
+import type { Lang } from '../i18n';
+interface Props { id: string; nom: string; dos?: string; class?: string; eager?: boolean; lang?: Lang }
+const { id, nom, class: cls = '', eager = false, lang = 'fr' } = Astro.props;
+const L = {
+  fr: { ticket: 'Ticket', retourner: 'retourner', dos: 'Revers du ticket : 9h-10h, du 10 au 23 avril 2027, 35 place de la République, Paris' },
+  en: { ticket: 'Ticket', retourner: 'flip', dos: 'Back of the ticket: 9-10 am, 10 to 23 April 2027, 35 place de la République, Paris' },
+  ja: { ticket: 'チケット', retourner: '裏返す', dos: 'チケットの裏面：9時〜10時、2027年4月10日〜23日、パリ、レピュブリック広場35番地' },
+}[lang];
+const dos = Astro.props.dos ?? L.dos;
+---
+<button type="button" class={`ticket cursor-pointer ${cls}`} aria-pressed="false" aria-label={`${L.ticket} ${nom}, ${L.retourner}`}>
+  <span class="ticket-inner block">
+    <img class="ticket-face" src={`/images/tickets/t-${id}.webp`} alt={`${L.ticket} ${nom}`} width="640" height="1065" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class="ticket-face back" src={`/images/tickets/t-${id}-dos.webp`} alt={dos} width="640" height="1065" loading="lazy" decoding="async" />
+  </span>
+</button>

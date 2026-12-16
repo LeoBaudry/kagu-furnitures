@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+---
+<Base title="Page inexistante | Kagu" footer={false} menu={false}>
+  <section class="noscroll relative h-svh bg-fond text-texte flex flex-col items-center justify-center text-center px-5 overflow-hidden" data-tone="fond">
+    <Fleur nom="lys-2" class="right-[-10%] md:right-[8%] bottom-[-14%] w-[50%] md:w-[20%]" speed={0} />
+    <h1 class="relative titre text-[15vw] md:text-[9vw] leading-[.9]" data-chars>Page inexistante</h1>
+    <a href="/" class="relative mt-12 inline-block bg-vert text-encre px-8 py-4 font-mono text-sm uppercase"><span data-roll>Retour à l'accueil</span></a>
+  </section>
+</Base>

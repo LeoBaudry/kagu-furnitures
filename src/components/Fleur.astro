@@ -1,0 +1,6 @@
+---
+// Fleur estampée en fond de section : position et taille via class, parallaxe via speed
+interface Props { nom: string; class?: string; speed?: number }
+const { nom, class: cls = '', speed = 12 } = Astro.props;
+---
+<img src={`/images/fleur-${nom}.webp`} alt="" aria-hidden="true" loading="lazy" decoding="async" class={`fl ${cls}`} data-speed={speed} />

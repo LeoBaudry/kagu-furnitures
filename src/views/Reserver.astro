@@ -1,0 +1,229 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+import { lien, locales, type Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const loc = locales[lang];
+const jours = Array.from({ length: 14 }, (_, i) => {
+  const d = new Date(Date.UTC(2027, 3, 10 + i));
+  return {
+    value: `2027-04-${String(10 + i).padStart(2, '0')}`,
+    sem: d.toLocaleDateString(loc, { weekday: 'short', timeZone: 'UTC' }).replace('.', ''),
+    num: 10 + i,
+    long: d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }),
+  };
+});
+const creneaux = Array.from({ length: 12 }, (_, i) =>
+  lang === 'fr' ? `${9 + i}h - ${10 + i}h` : lang === 'ja' ? `${9 + i}時〜${10 + i}時` : `${String(9 + i).padStart(2, '0')}:00 - ${10 + i}:00`);
+const T = {
+  fr: { titre: 'Réserver une partie | Kagu', label: 'Réserver', h1: 'Votre heure avec le tansu', jour: 'Le jour', mois: 'Avril 2027', creneau: 'Le créneau', complets: 'Les créneaux barrés sont complets',
+    equipe: "L'équipe", moins: 'Un joueur de moins', plus: 'Un joueur de plus', joueursAide: 'De 2 à 8 joueurs', niveau: 'Le niveau', niveaux: ['Débutant', 'Confirmé', 'Expert'],
+    confirmer: 'Confirmer la réservation', maquette: "Maquette : la réservation n'est ni envoyée ni enregistrée.",
+    ok: 'Réservation confirmée', note: "C'est noté.", cJour: 'Jour', cCreneau: 'Créneau', cEquipe: 'Équipe', cNiveau: 'Niveau', cTicket: 'Ticket', mes: 'Mes réservations', retour: "Retour à l'accueil",
+    js: { avant: 'Il manque ', items: ['le jour', 'le créneau', 'le niveau'], sep: ', ', et: ' et ', apres: '.', joueurs: ' joueurs' } },
+  en: { titre: 'Book a game | Kagu', label: 'Book', h1: 'Your hour with the tansu', jour: 'The day', mois: 'April 2027', creneau: 'The time slot', complets: 'Crossed-out slots are full',
+    equipe: 'The team', moins: 'One player fewer', plus: 'One more player', joueursAide: '2 to 8 players', niveau: 'The level', niveaux: ['Beginner', 'Intermediate', 'Expert'],
+    confirmer: 'Confirm the booking', maquette: 'Mock-up: the booking is neither sent nor saved.',
+    ok: 'Booking confirmed', note: 'All set.', cJour: 'Day', cCreneau: 'Time slot', cEquipe: 'Team', cNiveau: 'Level', cTicket: 'Ticket', mes: 'My bookings', retour: 'Back to home',
+    js: { avant: 'Please choose ', items: ['the day', 'the time slot', 'the level'], sep: ', ', et: ' and ', apres: '.', joueurs: ' players' } },
+  ja: { titre: 'ゲームを予約 | Kagu', label: '予約', h1: '箪笥と過ごす1時間', jour: '日にち', mois: '2027年4月', creneau: '時間枠', complets: '線で消された時間枠は満席です',
+    equipe: 'チーム', moins: '1人減らす', plus: '1人増やす', joueursAide: '2〜8人', niveau: '難易度', niveaux: ['初級', '中級', '上級'],
+    confirmer: '予約を確定する', maquette: 'モックアップ：予約は送信も保存もされません。',
+    ok: '予約が確定しました', note: '承りました。', cJour: '日にち', cCreneau: '時間枠', cEquipe: 'チーム', cNiveau: '難易度', cTicket: 'チケット', mes: '予約一覧', retour: 'ホームに戻る',
+    js: { avant: '', items: ['日にち', '時間枠', '難易度'], sep: '、', et: '、', apres: 'を選んでください。', joueurs: '人' } },
+}[lang];
+const niveaux = ['facile', 'moyen', 'difficile'].map((id, i) => ({ id, nom: T.niveaux[i] }));
+---
+
+<Base title={T.titre} lang={lang}>
+  <section class="relative bg-fond text-texte px-5 md:px-10 pt-[24vh] pb-[16vh] overflow-clip" data-tone="fond">
+    <Fleur nom="amaryllis" class="right-[-30%] md:right-[-4%] top-[-4%] w-[100%] md:w-[38%]" speed={-12} />
+    <Fleur nom="lys-bouquet" class="right-[-10%] md:right-[8%] bottom-[-4%] w-[60%] md:w-[26%]" speed={-10} />
+
+    <div class="relative">
+      <p class="label" data-lines>{T.label}</p>
+      <h1 class="mt-8 titre text-[15vw] md:text-[9vw] leading-[.88]" data-chars>{T.h1}</h1>
+    </div>
+
+    <form class="resa relative mt-20 md:mt-28 grid md:grid-cols-12 gap-x-8 gap-y-20" novalidate data-i18n={JSON.stringify(T.js)}>
+      <!-- Jour -->
+      <fieldset class="md:col-span-12">
+        <legend class="label mb-6">{T.jour}</legend>
+        <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+          {jours.map((j) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="jour" value={j.value} data-long={j.long} class="sr-only" />
+              <span class="chip flex flex-col items-center py-3 md:py-4">
+                <span class="font-mono text-[10px] uppercase opacity-70">{j.sem}</span>
+                <span class="text-2xl md:text-3xl font-semibold leading-none mt-1">{j.num}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <p class="mt-3 font-mono text-xs uppercase opacity-50">{T.mois}</p>
+      </fieldset>
+
+      <!-- Créneau -->
+      <fieldset class="md:col-span-7">
+        <legend class="label mb-6">{T.creneau}</legend>
+        <div class="creneaux grid grid-cols-3 sm:grid-cols-4 gap-2">
+          {creneaux.map((c, i) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="creneau" value={c} data-i={i} class="sr-only" />
+              <span class="chip block text-center py-3 font-mono text-sm">{c}</span>
+            </label>
+          ))}
+        </div>
+        <p class="mt-3 font-mono text-xs uppercase opacity-50">{T.complets}</p>
+      </fieldset>
+
+      <!-- Joueurs -->
+      <fieldset class="md:col-span-4 md:col-start-9">
+        <legend class="label mb-6">{T.equipe}</legend>
+        <div class="flex items-center gap-6">
+          <button type="button" class="moins chip w-14 h-14 rounded-full text-2xl" aria-label={T.moins}>−</button>
+          <span class="block overflow-hidden"><output class="joueurs block titre text-[22vw] md:text-[8vw] leading-[1.05] w-[1.2ch] text-center" aria-live="polite">4</output></span>
+          <button type="button" class="plus chip w-14 h-14 rounded-full text-2xl" aria-label={T.plus}>+</button>
+        </div>
+        <p class="mt-3 font-mono text-xs uppercase opacity-50">{T.joueursAide}</p>
+      </fieldset>
+
+      <!-- Niveau -->
+      <fieldset class="md:col-span-12">
+        <legend class="label mb-8">{T.niveau}</legend>
+        <div class="grid grid-cols-3 gap-3 md:gap-[4vw] max-w-4xl">
+          {niveaux.map((n) => (
+            <label class="niveau group cursor-pointer">
+              <input type="radio" name="niveau" value={n.id} data-nom={n.nom} class="sr-only peer" />
+              <img src={`/images/tickets/t-${n.id}.webp`} alt="" width="640" height="1065" loading="lazy" class="w-full h-auto drop-shadow-[0_20px_24px_rgba(0,0,0,.35)] transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] group-hover:-translate-y-2 peer-checked:-translate-y-5 peer-checked:-rotate-3" />
+              <span class="mt-4 flex items-center gap-2 font-mono text-xs uppercase opacity-60 group-has-checked:opacity-100">
+                <span class="w-3 h-3 rounded-full border border-current group-has-checked:bg-current"></span>{n.nom}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <div class="md:col-span-12 border-t border-current/20 pt-10 flex flex-wrap items-center gap-6 justify-between">
+        <p class="resa-erreur font-mono text-xs uppercase text-vert min-h-[1.2em]" role="alert"></p>
+        <button type="submit" class="bg-vert text-encre px-10 py-5 font-mono text-sm uppercase"><span data-roll>{T.confirmer}</span></button>
+      </div>
+      <p class="md:col-span-12 -mt-14 font-mono text-[10px] uppercase opacity-50">{T.maquette}</p>
+    </form>
+  </section>
+
+  <!-- CONFIRMATION -->
+  <div class="confirm fixed inset-0 z-[75] hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-titre">
+    <div class="cband absolute inset-0 bg-vert"></div>
+    <div class="cband absolute inset-0 bg-paper"></div>
+    <div class="cband absolute inset-0 bg-rouge overflow-hidden" data-tone="rouge">
+      <img src="/images/fleur-branche.webp" alt="" class="absolute left-[-20%] bottom-[-20%] w-[90%] md:w-[40%] mix-blend-soft-light opacity-75" />
+      <img src="/images/fleur-lys-bouquet.webp" alt="" class="absolute right-[-6%] top-[-6%] w-[60%] md:w-[24%] mix-blend-soft-light opacity-60" />
+    </div>
+    <div class="relative h-full overflow-y-auto text-paper grid md:grid-cols-2 items-center gap-10 px-5 md:px-10 pt-24 pb-28 md:py-0" data-lenis-prevent>
+      <div class="flex justify-center">
+        <div class="c-ticket ticket w-[52vw] md:w-[22vw] max-w-[340px]">
+          <span class="ticket-inner block">
+            <img class="c-front ticket-face" src="/images/tickets/t-moyen.webp" alt="" width="640" height="1065" />
+            <img class="c-back ticket-face back" src="/images/tickets/t-moyen-dos.webp" alt="" width="640" height="1065" />
+          </span>
+        </div>
+      </div>
+      <div>
+        <p class="menu-slit"><span class="c-line block label">{T.ok}</span></p>
+        <h2 id="confirm-titre" class="mt-6 titre text-[16vw] md:text-[7vw] leading-[.9]">
+          <span class="menu-slit"><span class="c-line block">{T.note}</span></span>
+        </h2>
+        <dl class="mt-10 space-y-3 text-xl md:text-2xl">
+          <div class="menu-slit"><div class="c-line flex gap-4"><dt class="font-mono text-xs uppercase opacity-70 w-24 pt-2">{T.cJour}</dt><dd class="c-jour font-semibold"></dd></div></div>
+          <div class="menu-slit"><div class="c-line flex gap-4"><dt class="font-mono text-xs uppercase opacity-70 w-24 pt-2">{T.cCreneau}</dt><dd class="c-creneau font-semibold"></dd></div></div>
+          <div class="menu-slit"><div class="c-line flex gap-4"><dt class="font-mono text-xs uppercase opacity-70 w-24 pt-2">{T.cEquipe}</dt><dd class="c-joueurs font-semibold"></dd></div></div>
+          <div class="menu-slit"><div class="c-line flex gap-4"><dt class="font-mono text-xs uppercase opacity-70 w-24 pt-2">{T.cNiveau}</dt><dd class="c-niveau font-semibold"></dd></div></div>
+          <div class="menu-slit"><div class="c-line flex gap-4"><dt class="font-mono text-xs uppercase opacity-70 w-24 pt-2">{T.cTicket}</dt><dd class="c-numero font-semibold"></dd></div></div>
+        </dl>
+        <div class="menu-slit mt-12 md:mt-14"><div class="c-line flex flex-wrap gap-3">
+          <a href={lien(lang, '/mes-reservations')} class="bg-paper text-encre px-6 py-4 font-mono text-xs uppercase"><span data-roll>{T.mes}</span></a>
+          <a href={lien(lang, '/')} class="border border-current/50 px-6 py-4 font-mono text-xs uppercase"><span data-roll>{T.retour}</span></a>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { gsap, lenis, reduce } from '../scripts/smooth';
+
+  const form = document.querySelector<HTMLFormElement>('.resa')!;
+  const erreur = form.querySelector<HTMLElement>('.resa-erreur')!;
+
+  // Créneaux complets : différents selon le jour, toujours les mêmes pour un jour donné
+  const creneaux = [...form.querySelectorAll<HTMLInputElement>('input[name="creneau"]')];
+  const majCreneaux = (jour: string) => {
+    const seed = parseInt(jour.slice(-2), 10);
+    creneaux.forEach((c, i) => {
+      c.disabled = (seed * 7 + i * 5) % 9 < 2;
+      if (c.disabled) c.checked = false;
+    });
+  };
+  majCreneaux('2027-04-10');
+  form.querySelectorAll<HTMLInputElement>('input[name="jour"]').forEach((j) => j.addEventListener('change', () => majCreneaux(j.value)));
+
+  // Joueurs : de 2 à 8
+  let joueurs = 4;
+  const out = form.querySelector<HTMLOutputElement>('.joueurs')!;
+  const maj = (d: number) => {
+    const n = Math.min(8, Math.max(2, joueurs + d));
+    if (n === joueurs) return;
+    joueurs = n;
+    if (reduce) { out.textContent = String(n); return; }
+    gsap.timeline()
+      .to(out, { yPercent: d > 0 ? -110 : 110, duration: 0.18, ease: 'power2.in' })
+      .add(() => { out.textContent = String(n); })
+      .fromTo(out, { yPercent: d > 0 ? 110 : -110 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' });
+  };
+  form.querySelector('.moins')!.addEventListener('click', () => maj(-1));
+  form.querySelector('.plus')!.addEventListener('click', () => maj(1));
+
+  // Confirmation : trois bandes montent, le ticket tombe puis se retourne
+  const confirm = document.querySelector<HTMLElement>('.confirm')!;
+  const val = (n: string) => form.querySelector<HTMLInputElement>(`input[name="${n}"]:checked`);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const jour = val('jour'), creneau = val('creneau'), niveau = val('niveau');
+    const L = JSON.parse(form.dataset.i18n!);
+    const manque = [!jour && L.items[0], !creneau && L.items[1], !niveau && L.items[2]].filter(Boolean) as string[];
+    if (manque.length) {
+      erreur.textContent = L.avant + (manque.length > 1 ? manque.slice(0, -1).join(L.sep) + L.et + manque[manque.length - 1] : manque[0]) + L.apres;
+      if (!reduce) gsap.fromTo(erreur, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, .3)' });
+      return;
+    }
+    erreur.textContent = '';
+
+    const q = (s: string) => confirm.querySelector<HTMLElement>(s)!;
+    q('.c-jour').textContent = jour!.dataset.long!;
+    q('.c-creneau').textContent = creneau!.value;
+    q('.c-joueurs').textContent = joueurs + L.joueurs;
+    q('.c-niveau').textContent = niveau!.dataset.nom!;
+    q('.c-numero').textContent = String(Math.floor(Math.random() * 900) + 1).padStart(3, '0') + '/900';
+    q('.c-front').setAttribute('src', `/images/tickets/t-${niveau!.value}.webp`);
+    q('.c-back').setAttribute('src', `/images/tickets/t-${niveau!.value}-dos.webp`);
+    q('.c-ticket').classList.remove('is-flipped');
+
+    confirm.classList.remove('hidden');
+    lenis?.stop();
+    const bands = confirm.querySelectorAll('.cband');
+    const lines = confirm.querySelectorAll('.c-line');
+    if (reduce) {
+      gsap.fromTo(confirm, { opacity: 0 }, { opacity: 1, duration: 0.2 });
+      q('.c-ticket').classList.add('is-flipped');
+      return;
+    }
+    gsap.timeline()
+      .fromTo(bands, { yPercent: 100 }, { yPercent: 0, duration: 0.8, stagger: 0.09, ease: 'power4.inOut' })
+      .fromTo('.c-ticket', { yPercent: -160, rotate: -24 }, { yPercent: 0, rotate: -5, duration: 1.3, ease: 'expo.out' }, '-=0.3')
+      .fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.06, ease: 'expo.out' }, '<0.2')
+      .add(() => q('.c-ticket').classList.add('is-flipped'), '+=0.4');
+  });
+</script>

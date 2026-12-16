@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+import Ticket from '../components/Ticket.astro';
+import { meublesEn } from '../data/meubles-i18n';
+import { lien, type Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const meuble = meublesEn(lang).find((m) => m.slug === 'kodansu-makie')!;
+const T = {
+  fr: { titre: 'Mes réservations | Kagu', label: 'Mon compte', h1: 'Mes réservations', deco: 'Se déconnecter', fictif: "Compte fictif, données d'exemple",
+    partie: 'Votre partie', jour: 'Samedi 17 avril', creneau: 'Créneau', creneauV: '9h - 10h', niveau: 'Niveau', niveauV: 'Confirmé', equipe: 'Équipe', equipeV: '4 joueurs', ticket: 'Ticket',
+    consigne: 'Présentez-vous dix minutes avant le début au 35 place de la République. Votre ticket fait office de billet, retournez-le pour voir le revers.',
+    meuble: 'Meuble mis de côté', commande: 'Commande traitée à partir du 24 avril, nous vous écrirons pour la livraison.',
+    points: 'Points', pointsTexte: "Vos points apparaîtront ici après votre partie. Ils se convertissent en bons d'achat jusqu'à la fin de l'année.", cadeaux: 'Voir les cadeaux' },
+  en: { titre: 'My bookings | Kagu', label: 'My account', h1: 'My bookings', deco: 'Log out', fictif: 'Fictional account, sample data',
+    partie: 'Your game', jour: 'Saturday 17 April', creneau: 'Time slot', creneauV: '9 - 10 am', niveau: 'Level', niveauV: 'Intermediate', equipe: 'Team', equipeV: '4 players', ticket: 'Ticket',
+    consigne: 'Please arrive ten minutes before the start at 35 place de la République. Your ticket is your entry pass; flip it to see the back.',
+    meuble: 'Piece set aside', commande: 'Order processed from 24 April; we will write to you about delivery.',
+    points: 'Points', pointsTexte: 'Your points will appear here after your game. They turn into vouchers until the end of the year.', cadeaux: 'See the rewards' },
+  ja: { titre: '予約一覧 | Kagu', label: 'マイアカウント', h1: '予約一覧', deco: 'ログアウト', fictif: '架空のアカウント・サンプルデータ',
+    partie: 'あなたのゲーム', jour: '4月17日（土）', creneau: '時間枠', creneauV: '9時〜10時', niveau: '難易度', niveauV: '中級', equipe: 'チーム', equipeV: '4人', ticket: 'チケット',
+    consigne: '開始10分前までにレピュブリック広場35番地へお越しください。チケットが入場券になります。裏返すと裏面が見られます。',
+    meuble: 'お取り置きの家具', commande: 'ご注文は4月24日以降に手続きし、配送についてご連絡いたします。',
+    points: 'ポイント', pointsTexte: 'ポイントはゲームの後にここに表示されます。年末までお買い物券に交換できます。', cadeaux: '贈り物を見る' },
+}[lang];
+---
+
+<Base title={T.titre} lang={lang}>
+  <!-- EN-TÊTE DU COMPTE -->
+  <section class="panel relative min-h-[70svh] bg-fond text-texte px-5 md:px-10 pt-[24vh] pb-16" data-tone="fond">
+    <Fleur nom="lys-bouquet" class="right-[-24%] md:right-[2%] top-[-10%] w-[80%] md:w-[30%]" speed={-12} />
+    <div class="relative flex flex-wrap items-end justify-between gap-8">
+      <div>
+        <p class="label" data-lines>{T.label}</p>
+        <h1 class="mt-8 titre text-[14vw] md:text-[8vw] leading-[.88]" data-chars>{T.h1}</h1>
+      </div>
+      <a href={lien(lang, '/connexion')} class="font-mono text-xs uppercase border-b border-current pb-1"><span data-roll>{T.deco}</span></a>
+    </div>
+    <p class="relative mt-6 font-mono text-[10px] uppercase opacity-50">{T.fictif}</p>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- PARTIE -->
+  <section class="panel relative min-h-svh bg-alt text-alt-texte px-5 md:px-10 py-[16vh]" data-tone="alt">
+    <Fleur nom="amaryllis" class="left-[-24%] md:left-[30%] bottom-[-16%] w-[80%] md:w-[32%]" speed={12} />
+    <div class="relative grid md:grid-cols-12 gap-12 items-center">
+      <div class="md:col-span-4 flex justify-center">
+        <Ticket lang={lang} id="moyen" nom={T.niveauV} class="w-[56vw] md:w-[20vw] max-w-[320px] rotate-[-4deg]" />
+      </div>
+      <div class="md:col-span-8">
+        <p class="label" data-lines>{T.partie}</p>
+        <h2 class="mt-6 titre text-[12vw] md:text-[5.6vw]" data-chars>{T.jour}</h2>
+        <dl class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-y-8 gap-x-6 border-t border-current/20 pt-8">
+          <div><dt class="font-mono text-xs uppercase opacity-60">{T.creneau}</dt><dd class="mt-2 text-2xl font-semibold">{T.creneauV}</dd></div>
+          <div><dt class="font-mono text-xs uppercase opacity-60">{T.niveau}</dt><dd class="mt-2 text-2xl font-semibold">{T.niveauV}</dd></div>
+          <div><dt class="font-mono text-xs uppercase opacity-60">{T.equipe}</dt><dd class="mt-2 text-2xl font-semibold">{T.equipeV}</dd></div>
+          <div><dt class="font-mono text-xs uppercase opacity-60">{T.ticket}</dt><dd class="mt-2 text-2xl font-semibold">261/900</dd></div>
+        </dl>
+        <p class="mt-10 max-w-lg text-lg leading-relaxed opacity-70" data-lines>
+          {T.consigne}
+        </p>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- MEUBLE ET POINTS -->
+  <section class="panel relative min-h-svh bg-fond text-texte px-5 md:px-10 py-[16vh]" data-tone="fond">
+    <Fleur nom="petunia" class="right-[-30%] md:right-[-6%] top-[-10%] w-[100%] md:w-[38%]" speed={-12} />
+    <div class="relative grid md:grid-cols-2 gap-16 md:gap-10">
+      <div>
+        <p class="label" data-lines>{T.meuble}</p>
+        <div class="mt-8 flex gap-6 items-end">
+          <span class="relative block w-[38vw] md:w-[14vw] aspect-[4/5] bg-paper">
+            <img src="/images/meubles/kodansu.webp" alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          </span>
+          <div>
+            <p class="text-3xl md:text-4xl font-semibold tracking-[-.03em]">{meuble.nom}</p>
+            <p class="mt-2 font-mono text-xs uppercase opacity-60">{meuble.materiau}</p>
+            <p class="mt-4 font-mono text-sm">{meuble.prixTexte}</p>
+          </div>
+        </div>
+        <p class="mt-8 max-w-sm text-lg leading-relaxed opacity-70" data-lines>{T.commande}</p>
+      </div>
+      <div>
+        <p class="label" data-lines>{T.points}</p>
+        <p class="mt-6 titre text-[24vw] md:text-[10vw] leading-[.85]" data-chars>0</p>
+        <p class="mt-6 max-w-sm text-lg leading-relaxed opacity-70" data-lines>
+          {T.pointsTexte}
+        </p>
+        <a href={lien(lang, '/cadeaux')} class="mt-8 inline-flex font-mono text-sm uppercase border-b border-current pb-1"><span data-roll>{T.cadeaux}</span></a>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+</Base>

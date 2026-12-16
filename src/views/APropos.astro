@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+import Tansu3D from '../components/Tansu3D.astro';
+import Ticket from '../components/Ticket.astro';
+import { lien, type Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const T = {
+  fr: {
+    titre: "À propos | L'esprit du tansu | Kagu", label: 'À propos', h1: 'Dix ans de Kagu',
+    intro1: "En 2017, Kagu ouvrait une petite boutique à Paris avec une douzaine de meubles venus de Kyoto et de Takayama, choisis un à un chez des artisans qui travaillent encore le bois à la main.",
+    intro2: "Dix ans plus tard, la boutique est devenue un atelier, un showroom et un lieu où l'on vient apprendre à vivre avec moins de choses, mais mieux faites.",
+    chouette: 'Chouette en linogravure', legLabel: 'La légende', legTitre: 'Un tansu en mille morceaux',
+    leg1: "En 1900, à Kyoto, un ébéniste construit pour un riche marchand de soie une commode à douze tiroirs. Trois d'entre eux cachent un mécanisme que seul son propriétaire savait ouvrir.",
+    leg2: "À la mort du marchand, le meuble est démonté et ses pièces dispersées entre Osaka, Yokohama et Marseille. Kagu a passé dix ans à les retrouver. Le tansu est enfin réuni, mais il n'a pas livré tous ses secrets.",
+    t3dLabel: 'Le tansu réuni', t3dTitre: 'Faites-le tourner', t3dNote: "Modèle 3D réalisé par l'équipe · glisser pour tourner",
+    voyLabel: 'Le voyage', voyTitre: 'De Kyoto à Paris', voyTexte: 'Cent vingt-sept ans, trois villes japonaises, deux ports et une boutique parisienne. Faites défiler pour suivre les tiroirs.',
+    voyage: [
+      { an: '1900', lieu: 'Kyoto', texte: "Un ébéniste fabrique pour un marchand de soie un tansu de douze tiroirs en kiri et en fer forgé, dont trois ne s'ouvrent qu'à qui connaît leur mécanisme." },
+      { an: '1923', lieu: 'Yokohama', texte: "Après le grand séisme du Kantō, les héritiers du marchand se partagent le meuble pièce par pièce. Le corps part chez un cousin, les tiroirs sont vendus un à un." },
+      { an: '1958', lieu: 'Osaka', texte: "Quatre tiroirs réapparaissent chez un antiquaire du quartier de Karahori, vendus comme de simples boîtes à couture. Personne ne remarque leurs doubles fonds." },
+      { an: '1971', lieu: 'Marseille', texte: "Un collectionneur rapporte en France la façade du tansu, encore marquée du sceau de l'atelier, et la fait accrocher au mur de son salon comme un tableau." },
+      { an: '2017', lieu: 'Paris', texte: "Kagu ouvre ses portes place de la République et se met en tête de retrouver les pièces dispersées, d'une salle des ventes à l'autre." },
+      { an: '2026', lieu: 'Paris', texte: "Le dernier tiroir arrive d'une vente aux enchères à Kobe. Pour la première fois depuis un siècle, le tansu est complet, et l'un de ses secrets n'a toujours pas été percé." },
+      { an: '2027', lieu: 'Chez Kagu', texte: "Du 10 au 23 avril, le tansu reconstitué devient le cœur d'un escape game. À vous de trouver ce qu'il cache encore." },
+    ],
+    nivLabel: 'Niveaux', nivTitre: 'Trois niveaux, trois animaux', niveaux: ['Débutant', 'Confirmé', 'Expert'], toucher: 'Touchez un ticket pour le retourner',
+    indLabel: 'Indices', indTitre: 'Quand le tansu résiste',
+    indices: [
+      { nom: 'Le carnet scellé', texte: "Chaque équipe reçoit un carnet de trois indices. On l'ouvre quand on veut, mais chaque page déchirée retire cinq minutes au chronomètre." },
+      { nom: 'Le gardien', texte: "Un maître du jeu observe la partie depuis la pièce voisine. Si l'équipe tourne en rond plus de dix minutes, il glisse un message sous la porte." },
+      { nom: 'Selon le niveau', texte: "Les débutants disposent du carnet entier et du gardien. Les confirmés n'ont que deux pages. Les experts n'en ont qu'une, et le gardien se tait." },
+    ],
+    indLien: 'Ce que le tansu rapporte',
+  },
+  en: {
+    titre: 'About | The spirit of the tansu | Kagu', label: 'About', h1: 'Ten years of Kagu',
+    intro1: 'In 2017, Kagu opened a small shop in Paris with a dozen pieces from Kyoto and Takayama, chosen one by one from craftspeople who still work wood by hand.',
+    intro2: 'Ten years later, the shop has become a workshop, a showroom and a place where people come to learn to live with fewer things, but better made.',
+    chouette: 'Linocut owl', legLabel: 'The legend', legTitre: 'A tansu in a thousand pieces',
+    leg1: 'In 1900, in Kyoto, a cabinetmaker builds a twelve-drawer chest for a wealthy silk merchant. Three of the drawers hide a mechanism only its owner knew how to open.',
+    leg2: "When the merchant dies, the chest is taken apart and its pieces scattered between Osaka, Yokohama and Marseille. Kagu spent ten years finding them. The tansu is whole again, but it hasn't given up all its secrets.",
+    t3dLabel: 'The tansu, reunited', t3dTitre: 'Turn it around', t3dNote: '3D model made by the team · drag to rotate',
+    voyLabel: 'The journey', voyTitre: 'From Kyoto to Paris', voyTexte: 'A hundred and twenty-seven years, three Japanese cities, two ports and a Parisian shop. Scroll to follow the drawers.',
+    voyage: [
+      { an: '1900', lieu: 'Kyoto', texte: 'A cabinetmaker makes a twelve-drawer tansu in paulownia and wrought iron for a silk merchant. Three drawers only open for those who know their mechanism.' },
+      { an: '1923', lieu: 'Yokohama', texte: "After the Great Kantō earthquake, the merchant's heirs split the chest piece by piece. The body goes to a cousin, the drawers are sold one by one." },
+      { an: '1958', lieu: 'Osaka', texte: 'Four drawers resurface at an antique dealer in the Karahori district, sold as plain sewing boxes. No one notices their false bottoms.' },
+      { an: '1971', lieu: 'Marseille', texte: "A collector brings the tansu's front panel to France, still stamped with the workshop's seal, and hangs it on his living-room wall like a painting." },
+      { an: '2017', lieu: 'Paris', texte: 'Kagu opens on place de la République and sets out to find the scattered pieces, from one auction house to the next.' },
+      { an: '2026', lieu: 'Paris', texte: 'The last drawer arrives from an auction in Kobe. For the first time in a century the tansu is complete, and one of its secrets has still not been cracked.' },
+      { an: '2027', lieu: 'At Kagu', texte: 'From 10 to 23 April, the rebuilt tansu becomes the heart of an escape game. It is up to you to find what it still hides.' },
+    ],
+    nivLabel: 'Levels', nivTitre: 'Three levels, three animals', niveaux: ['Beginner', 'Intermediate', 'Expert'], toucher: 'Tap a ticket to flip it',
+    indLabel: 'Hints', indTitre: 'When the tansu holds out',
+    indices: [
+      { nom: 'The sealed notebook', texte: 'Each team gets a notebook with three hints. Open it whenever you like, but every page you tear out takes five minutes off the clock.' },
+      { nom: 'The keeper', texte: 'A game master watches from the next room. If the team goes round in circles for more than ten minutes, a note slides under the door.' },
+      { nom: 'Depending on the level', texte: 'Beginners get the whole notebook and the keeper. Intermediates only get two pages. Experts get just one, and the keeper stays silent.' },
+    ],
+    indLien: 'What the tansu gives back',
+  },
+  ja: {
+    titre: '物語 | 箪笥の心 | Kagu', label: '物語', h1: 'Kagu の10年',
+    intro1: '2017年、Kagu はパリに小さな店を開きました。京都と高山から届いた十数点の家具は、今も手で木を削る職人のもとで一つずつ選んだものです。',
+    intro2: '10年後、店は工房となり、ショールームとなり、少ない物を、より良い物とともに暮らすことを学びに人が訪れる場所になりました。',
+    chouette: 'リノカットのフクロウ', legLabel: '伝説', legTitre: 'ばらばらになった箪笥',
+    leg1: '1900年、京都。ある指物師が裕福な絹商人のために十二の引き出しを持つ箪笥を作りました。そのうち三つには、持ち主しか開け方を知らない仕掛けが隠されていました。',
+    leg2: '商人の死後、箪笥は解体され、部品は大阪、横浜、マルセイユへと散らばりました。Kagu は10年かけてそれらを探し出しました。箪笥はついに元の姿に戻りましたが、まだすべての秘密を明かしてはいません。',
+    t3dLabel: 'よみがえった箪笥', t3dTitre: '回してみてください', t3dNote: 'チーム制作の3Dモデル・ドラッグで回転',
+    voyLabel: '旅路', voyTitre: '京都からパリへ', voyTexte: '127年、三つの日本の都市、二つの港、そしてパリの一軒の店。スクロールして引き出しの行方を追ってください。',
+    voyage: [
+      { an: '1900', lieu: '京都', texte: '指物師が絹商人のために、桐と鍛鉄で十二の引き出しを持つ箪笥を作ります。三つの引き出しは、仕掛けを知る者にしか開きません。' },
+      { an: '1923', lieu: '横浜', texte: '関東大震災のあと、商人の相続人たちは箪笥を部品ごとに分け合います。本体はいとこの手に渡り、引き出しは一つずつ売られました。' },
+      { an: '1958', lieu: '大阪', texte: '四つの引き出しが、空堀の骨董商のもとにただの裁縫箱として現れます。誰も二重底に気づきませんでした。' },
+      { an: '1971', lieu: 'マルセイユ', texte: 'ある収集家が、工房の印が残る箪笥の前板をフランスに持ち帰り、絵画のように居間の壁に飾ります。' },
+      { an: '2017', lieu: 'パリ', texte: 'Kagu がレピュブリック広場に開店し、競売場を巡って散らばった部品を探し始めます。' },
+      { an: '2026', lieu: 'パリ', texte: '最後の引き出しが神戸の競売から届きます。一世紀ぶりに箪笥がそろいましたが、秘密の一つはまだ解かれていません。' },
+      { an: '2027', lieu: 'Kagu にて', texte: '4月10日から23日まで、よみがえった箪笥が脱出ゲームの舞台になります。まだ隠されているものを見つけるのはあなたです。' },
+    ],
+    nivLabel: '難易度', nivTitre: '三つの難易度、三匹の動物', niveaux: ['初級', '中級', '上級'], toucher: 'チケットに触れて裏返してください',
+    indLabel: 'ヒント', indTitre: '箪笥が手強いときは',
+    indices: [
+      { nom: '封印された手帳', texte: '各チームに三つのヒントが書かれた手帳が渡されます。いつ開いても構いませんが、ページを一枚破るごとに制限時間が5分減ります。' },
+      { nom: '番人', texte: 'ゲームマスターが隣の部屋から見守っています。チームが10分以上堂々巡りをしていると、扉の下からメッセージが差し込まれます。' },
+      { nom: '難易度によって', texte: '初級は手帳すべてと番人の助けを使えます。中級は2ページのみ。上級は1ページだけで、番人は沈黙します。' },
+    ],
+    indLien: '箪笥がもたらすもの',
+  },
+}[lang];
+---
+
+<Base title={T.titre} lang={lang}>
+  <!-- DIX ANS DE KAGU -->
+  <section class="panel relative min-h-[120svh] bg-fond text-texte px-5 md:px-10 pt-[26vh] pb-[18vh]" data-tone="fond">
+    <Fleur nom="petunia" class="right-[-34%] md:right-[-4%] top-[-4%] w-[110%] md:w-[44%]" speed={-14} />
+    <Fleur nom="lys-bouquet" class="left-[-20%] md:left-[18%] bottom-[-12%] w-[70%] md:w-[26%]" speed={16} />
+    <div class="relative">
+      <p class="label" data-lines>{T.label}</p>
+      <h1 class="mt-8 titre text-[17vw] md:text-[11vw] leading-[.88]" data-chars>{T.h1}</h1>
+      <div class="mt-16 md:mt-24 grid md:grid-cols-12 gap-10">
+        <p class="md:col-start-4 md:col-span-5 text-[5.6vw] md:text-[2vw] leading-[1.25] tracking-[-.01em]" data-lines>
+          {T.intro1}
+        </p>
+        <p class="md:col-span-4 max-w-sm text-lg leading-relaxed opacity-70 md:self-end" data-lines>
+          {T.intro2}
+        </p>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- LA LÉGENDE -->
+  <section class="panel relative min-h-[130svh] bg-rouge text-paper px-5 md:px-10 pt-[24vh] pb-[20vh]" data-tone="rouge">
+    <Fleur nom="higanbana" class="left-[40%] top-[-14%] w-[50%] md:w-[18%]" speed={-16} />
+    <img src="/images/chouette-noire.webp" alt={T.chouette} loading="lazy" class="absolute right-[-30%] md:right-[3%] top-[8%] w-[95%] md:w-[36%] mix-blend-multiply opacity-85 pointer-events-none select-none" />
+    <div class="relative grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-7">
+        <p class="label" data-lines>{T.legLabel}</p>
+        <h2 class="mt-8 titre text-[13vw] md:text-[7vw]" data-chars>{T.legTitre}</h2>
+        <p class="mt-12 text-[5.6vw] md:text-[2.2vw] leading-[1.22] tracking-[-.01em]" data-lines>
+          {T.leg1}
+        </p>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed opacity-85" data-lines>
+          {T.leg2}
+        </p>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- LE TANSU EN 3D -->
+  <section class="panel relative min-h-[120svh] bg-fond text-texte px-5 md:px-10 pt-[18vh] pb-[14vh] flex flex-col" data-tone="fond">
+    <div class="relative grid md:grid-cols-12 gap-6">
+      <p class="label md:col-span-3 self-start mt-3" data-lines>{T.t3dLabel}</p>
+      <h2 class="md:col-span-9 titre text-[12vw] md:text-[6vw]" data-chars>{T.t3dTitre}</h2>
+    </div>
+    <div class="relative flex-1 min-h-[46svh] md:min-h-[62svh] mt-6">
+      <Tansu3D lang={lang} />
+    </div>
+    <p class="relative mt-4 font-mono text-[10px] md:text-xs uppercase opacity-60 md:text-right">{T.t3dNote}</p>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- VOYAGE 1900 → 2027 : défilement horizontal -->
+  <section class="panel hs relative bg-fond text-texte" data-tone="fond">
+    <div class="sticky top-0 h-svh overflow-hidden">
+      <Fleur nom="primevere" class="left-[20%] top-[-16%] w-[70%] md:w-[30%]" speed={-10} />
+      <Fleur nom="lys" class="right-[4%] bottom-[-20%] w-[50%] md:w-[20%]" speed={10} />
+      <div class="hs-track relative flex items-center h-full w-max gap-[12vw] md:gap-[7vw] pl-5 md:pl-10 pr-[14vw]">
+        <div class="shrink-0 w-[80vw] md:w-[34vw]">
+          <p class="label" data-lines>{T.voyLabel}</p>
+          <h2 class="mt-8 titre text-[13vw] md:text-[6.4vw]" data-chars>{T.voyTitre}</h2>
+          <p class="mt-8 max-w-sm text-lg leading-relaxed opacity-70" data-lines>
+            {T.voyTexte}
+          </p>
+        </div>
+        {T.voyage.map((v) => (
+          <article class="shrink-0 w-[78vw] md:w-[30vw]">
+            <p class="font-mono text-xs uppercase opacity-60">{v.lieu}</p>
+            <p class="mt-2 titre text-[30vw] md:text-[13vw] leading-[.82] tracking-[-.05em]">{v.an}</p>
+            <p class="mt-8 max-w-sm text-lg leading-relaxed opacity-75">{v.texte}</p>
+          </article>
+        ))}
+      </div>
+      <div class="absolute left-5 right-5 md:left-10 md:right-10 bottom-10 h-px bg-current/15">
+        <div class="hs-progress h-full bg-current origin-left scale-x-0"></div>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- NIVEAUX : les tickets seuls -->
+  <section class="panel relative min-h-[120svh] bg-alt text-alt-texte px-5 md:px-10 py-[18vh] flex flex-col items-center justify-center text-center" data-tone="alt">
+    <Fleur nom="amaryllis" class="right-[-24%] md:right-[-2%] bottom-[-10%] w-[80%] md:w-[32%]" speed={12} />
+    <p class="relative label" data-lines>{T.nivLabel}</p>
+    <h2 class="relative mt-6 titre text-[12vw] md:text-[6vw]" data-chars>{T.nivTitre}</h2>
+    <div class="niv-row relative mt-14 md:mt-20 flex justify-center items-end gap-3 md:gap-[3vw]">
+      <Ticket lang={lang} id="facile" nom={T.niveaux[0]} class="niv-t w-[29vw] md:w-[16vw] max-w-[280px]" />
+      <Ticket lang={lang} id="moyen" nom={T.niveaux[1]} class="niv-t w-[29vw] md:w-[16vw] max-w-[280px] md:-translate-y-[4vh]" />
+      <Ticket lang={lang} id="difficile" nom={T.niveaux[2]} class="niv-t w-[29vw] md:w-[16vw] max-w-[280px]" />
+    </div>
+    <p class="relative mt-12 font-mono text-xs uppercase opacity-60">{T.toucher}</p>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- SYSTÈME D'INDICES -->
+  <section class="panel relative min-h-[120svh] bg-fond text-texte px-5 md:px-10 pt-[22vh] pb-[18vh]" data-tone="fond">
+    <Fleur nom="lys-2" class="right-[-16%] md:right-[4%] top-[-10%] w-[60%] md:w-[22%]" speed={-14} />
+    <div class="relative grid md:grid-cols-12 gap-8">
+      <p class="label md:col-span-3 self-start mt-3" data-lines>{T.indLabel}</p>
+      <div class="md:col-span-9">
+        <h2 class="titre text-[12vw] md:text-[6vw]" data-chars>{T.indTitre}</h2>
+        <ul class="mt-16 md:mt-20 border-t border-current/20">
+          {T.indices.map((x) => (
+            <li class="grid md:grid-cols-9 gap-4 md:gap-8 py-8 md:py-10 border-b border-current/20">
+              <h3 class="md:col-span-4 text-[7vw] md:text-[2.6vw] font-semibold leading-[1.05] tracking-[-.02em]" data-lines>{x.nom}</h3>
+              <p class="md:col-span-5 max-w-md text-lg leading-relaxed opacity-70" data-lines>{x.texte}</p>
+            </li>
+          ))}
+        </ul>
+        <a href={lien(lang, '/cadeaux')} class="mt-14 inline-flex font-mono text-sm uppercase border-b border-current pb-1"><span data-roll>{T.indLien}</span></a>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+</Base>
+
+<script>
+  import { gsap, reduce } from '../scripts/smooth';
+
+  if (!reduce) {
+    // Barre de progression du voyage
+    const hs = document.querySelector<HTMLElement>('.hs')!;
+    const track = hs.querySelector<HTMLElement>('.hs-track')!;
+    gsap.to('.hs-progress', {
+      scaleX: 1, ease: 'none',
+      scrollTrigger: { trigger: hs, start: 'top top', end: () => '+=' + Math.max(1, track.scrollWidth - innerWidth), scrub: true, invalidateOnRefresh: true },
+    });
+
+    // Les tickets montent en éventail à l'arrivée
+    gsap.from('.niv-t', {
+      yPercent: 60, rotate: (i: number) => (i - 1) * 12, duration: 1.4, stagger: 0.12, ease: 'expo.out',
+      scrollTrigger: { trigger: '.niv-row', start: 'top 85%' },
+    });
+  }
+</script>

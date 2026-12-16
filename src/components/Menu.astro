@@ -1,0 +1,222 @@
+---
+// Réglages du menu en couches (layered drawer)
+const MENU = {
+  // Couleurs des 4 bandes, de la première à la dernière (la dernière = fond du menu)
+  colors: ['var(--color-rouge)', 'var(--color-vert)', 'var(--color-paper)', 'var(--color-nuit)'],
+  // Arrêt de chaque bande en yPercent : les 3 premières s'arrêtent un peu plus haut
+  stops: [-15, -10, -5, 0],
+  open: { duration: 0.6, stagger: 0.07, ease: 'power4.inOut' },
+  close: { duration: 0.45, stagger: 0.07, ease: 'power4.inOut' },
+  links: { duration: 0.8, stagger: 0.05, ease: 'expo.out', out: 0.32, outStagger: 0.025 },
+  veil: 0.5,
+};
+
+import { langs, nomsLangues, lien, decouper, type Lang } from '../i18n';
+const lang = (Astro.props.lang ?? 'fr') as Lang;
+const [, path] = decouper(Astro.url.pathname);
+
+const T = {
+  fr: { noms: ['Accueil', 'À propos', 'Cadeaux', 'Commander', 'Réserver', 'Connexion'], nav: 'Menu principal', menu: 'Menu', fermer: 'Fermer', ouvrir: 'Ouvrir le menu', fermerMenu: 'Fermer le menu',
+    info1: "L'esprit du tansu<br />Escape game des 10 ans", info2: 'Du 10 au 23 avril 2027<br />35 place de la République<br />75016 Paris', langue: 'Langue' },
+  en: { noms: ['Home', 'About', 'Rewards', 'Shop', 'Book', 'Log in'], nav: 'Main menu', menu: 'Menu', fermer: 'Close', ouvrir: 'Open the menu', fermerMenu: 'Close the menu',
+    info1: 'The spirit of the tansu<br />10th anniversary escape game', info2: '10 to 23 April 2027<br />35 place de la République<br />75016 Paris', langue: 'Language' },
+  ja: { noms: ['ホーム', '物語', '贈り物', 'ショップ', '予約', 'ログイン'], nav: 'メインメニュー', menu: 'メニュー', fermer: '閉じる', ouvrir: 'メニューを開く', fermerMenu: 'メニューを閉じる',
+    info1: '箪笥の心<br />10周年記念 脱出ゲーム', info2: '2027年4月10日〜23日<br />パリ16区<br />レピュブリック広場35番地', langue: '言語' },
+}[lang];
+const jp = ['玄関', '物語', '贈物', '注文', '予約', '入口'];
+const links = ['/', '/a-propos', '/cadeaux', '/commander', '/reserver', '/connexion'].map((href, i) => ({ href, nom: T.noms[i], jp: lang === 'ja' ? '' : jp[i] }));
+---
+<div class="menu-veil z-[60]" aria-hidden="true"></div>
+{MENU.colors.map((c, i) => (
+  <div class="mband" style={`z-index:${61 + i};background:${c};--stop:${MENU.stops[i]}%`} aria-hidden="true"></div>
+))}
+
+<nav class="menu fixed inset-x-0 top-0 h-[var(--mh)] z-[65] text-paper pointer-events-none invisible" aria-label={T.nav} data-settings={JSON.stringify(MENU)} data-ouvrir={T.ouvrir} data-fermer={T.fermerMenu} inert>
+  <div class="relative h-full grid md:grid-cols-12 gap-10 px-5 md:px-10 pt-24 pb-[12svh] md:pb-[10svh] content-between md:content-center">
+    <ul class="md:col-span-8 space-y-1">
+      {links.map((l) => (
+        <li>
+          <a href={lien(lang, l.href)} class={`menu-link group flex items-start gap-4 ${path === l.href ? 'text-vert' : ''}`} aria-current={path === l.href ? 'page' : undefined}>
+            <span class="menu-slit">
+              <span class="menu-line text-[10vw] md:text-[3.6vw] leading-[.98] titre"><span data-roll>{l.nom}</span></span>
+            </span>
+            <span class="menu-slit mt-[.4em] md:mt-[.5em]">
+              <span class="menu-line font-jp font-bold text-xs md:text-sm opacity-50 transition-opacity group-hover:opacity-100">{l.jp}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="md:col-span-4 md:self-end font-mono text-xs uppercase leading-relaxed space-y-6">
+      <p class="menu-slit"><span class="menu-line opacity-60" set:html={T.info1} /></p>
+      <p class="menu-slit"><span class="menu-line" set:html={T.info2} /></p>
+      <p class="menu-slit"><span class="menu-line" aria-label={T.langue}><span class="flex gap-4">
+        {langs.map((l) => (
+          <a href={lien(l, path)} hreflang={l} lang={l} class={l === lang ? 'text-vert' : 'opacity-60 hover:opacity-100'} aria-current={l === lang ? 'true' : undefined}>{nomsLangues[l]}</a>
+        ))}
+      </span></span></p>
+    </div>
+  </div>
+</nav>
+
+<button type="button" class="menu-btn fixed left-1/2 -translate-x-1/2 bottom-5 md:bottom-8 z-[70] flex items-center justify-center gap-3 bg-vert text-encre h-11 px-5 font-mono text-xs uppercase leading-none" aria-expanded="false" aria-label={T.ouvrir}>
+  <span class="relative inline-block overflow-hidden h-[1.25em]">
+    <span class="menu-label-in block text-center transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)]"><span class="block h-[1.25em] leading-[1.25em]">{T.menu}</span><span class="block h-[1.25em] leading-[1.25em]">{T.fermer}</span></span>
+  </span>
+  <svg class="menu-ico block w-3.5 h-3.5 shrink-0 overflow-visible" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><line class="l1" x1="0" y1="4" x2="14" y2="4" /><line class="l2" x1="0" y1="10" x2="14" y2="10" /></svg>
+</button>
+
+<script>
+  import { gsap, lenis, reduce } from '../scripts/smooth';
+  import { resolveArrival } from '../scripts/arrival';
+  import { showLogo, logoTone } from '../scripts/site';
+
+  const nav = document.querySelector<HTMLElement>('.menu')!;
+  const S = JSON.parse(nav.dataset.settings!);
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn')!;
+  const veil = document.querySelector<HTMLElement>('.menu-veil')!;
+  const allBands = gsap.utils.toArray<HTMLElement>('.mband');
+  const lines = gsap.utils.toArray<HTMLElement>('.menu .menu-line');
+  const html = document.documentElement;
+
+  // Reduced-motion : une seule bande (la dernière), fondu court des liens
+  const bands = reduce ? [allBands[allBands.length - 1]] : allBands;
+  const stops: number[] = reduce ? [0] : S.stops;
+  const arriving = html.classList.contains('is-arriving');
+
+  const reset = () => {
+    gsap.set(allBands, { y: 0, yPercent: -100 });
+    gsap.set(lines, { y: 0, yPercent: reduce ? 0 : 105, opacity: reduce ? 0 : 1 });
+    gsap.set(veil, { opacity: 0 });
+  };
+  reset();
+
+  let isOpen = false;
+  let busy = false;
+
+  // Bandes qui descendent l'une après l'autre, la dernière forme le fond
+  const bandsIn = (tl: gsap.core.Timeline) => {
+    const { duration, stagger, ease } = S.open;
+    tl.to(veil, { opacity: S.veil, duration: duration, ease: 'power2.out' }, 0);
+    bands.forEach((b, i) => tl.fromTo(b, { yPercent: -100 }, { yPercent: stops[i], duration, ease }, i * stagger));
+    return (bands.length - 1) * stagger + duration;
+  };
+  // Bandes qui remontent dans l'ordre inverse, plus vite
+  const bandsOut = (tl: gsap.core.Timeline, at: number) => {
+    const { duration, stagger, ease } = S.close;
+    [...bands].reverse().forEach((b, i) => tl.to(b, { yPercent: -100, duration, ease }, at + i * stagger));
+    const end = at + (bands.length - 1) * stagger + duration;
+    tl.to(veil, { opacity: 0, duration: 0.3, ease: 'power1.out' }, end - 0.3);
+    return end;
+  };
+
+  const setState = (open: boolean) => {
+    isOpen = open;
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? nav.dataset.fermer! : nav.dataset.ouvrir!);
+    nav.inert = !open;
+    nav.style.pointerEvents = open ? 'auto' : 'none';
+    veil.style.pointerEvents = open ? 'auto' : 'none';
+    if (open) nav.style.visibility = 'visible';
+  };
+
+  const openMenu = () => {
+    busy = true;
+    setState(true);
+    lenis?.stop();
+    showLogo(true);
+    requestAnimationFrame(() => setTimeout(logoTone, 700));
+    const tl = gsap.timeline();
+    const landed = bandsIn(tl);
+    // Bouton libéré dès que les liens montent (la fermeture reprend la main proprement)
+    tl.call(() => { busy = false; }, [], landed + 0.3);
+    if (reduce) tl.to(lines, { opacity: 1, duration: 0.2 }, landed);
+    else tl.fromTo(lines, { yPercent: 105 }, { yPercent: 0, duration: S.links.duration, stagger: S.links.stagger, ease: S.links.ease }, landed);
+  };
+
+  const closeMenu = () => {
+    busy = true;
+    setState(false);
+    const tl = gsap.timeline({ onComplete: () => { busy = false; lenis?.start(); nav.style.visibility = 'hidden'; logoTone(); } });
+    if (reduce) tl.to(lines, { opacity: 0, duration: 0.15 }, 0);
+    else tl.to(lines, { yPercent: -105, duration: S.links.out, stagger: S.links.outStagger, ease: 'power3.in', overwrite: true }, 0);
+    bandsOut(tl, reduce ? 0.15 : S.links.out + 0.05);
+  };
+
+  btn.addEventListener('click', () => {
+    if (busy) return;
+    isOpen ? closeMenu() : openMenu();
+  });
+  veil.addEventListener('click', () => { if (isOpen && !busy) closeMenu(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen && !busy) closeMenu();
+  });
+
+  // Transitions de page : le même rideau couvre la page, la suivante le relève
+  const go = (url: string) => {
+    if (busy && !isOpen) return;
+    busy = true;
+    try { sessionStorage.setItem('kagu-arrive', '1'); } catch {}
+    html.classList.add('is-transit');
+    const tl = gsap.timeline({ onComplete: () => { location.href = url; } });
+    if (isOpen) {
+      tl.to(lines, { yPercent: -105, duration: S.links.out, stagger: S.links.outStagger, ease: 'power3.in' });
+    } else {
+      lenis?.stop();
+      bandsIn(tl);
+    }
+  };
+
+  // Navigation déclenchée par un script de page (ex. formulaire)
+  window.addEventListener('kagu:go', (e) => {
+    const url = (e as CustomEvent<string>).detail;
+    if (reduce) location.href = url; else go(url);
+  });
+
+  if (!reduce) {
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as HTMLElement).closest('a');
+      if (!a || a.target || a.hasAttribute('download') || a.dataset.noTransition !== undefined) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      const clean = (p: string) => p.replace(/\/$/, '') || '/';
+      if (clean(url.pathname) === clean(location.pathname)) {
+        if (url.hash) return;
+        e.preventDefault();
+        if (isOpen && !busy) closeMenu();
+        return;
+      }
+      e.preventDefault();
+      go(url.href);
+    });
+  }
+
+  // Arrivée depuis une autre page : le rideau est déjà posé, on le relève
+  if (arriving) {
+    gsap.set(bands, { yPercent: (i: number) => stops[i] });
+    gsap.set(veil, { opacity: S.veil });
+    html.classList.add('is-transit');
+    html.classList.remove('is-arriving');
+    busy = true;
+    lenis?.stop();
+    const tl = gsap.timeline({ delay: 0.1, onComplete: () => { busy = false; lenis?.start(); html.classList.remove('is-transit'); } });
+    bandsOut(tl, 0);
+    gsap.delayedCall(0.35, resolveArrival);
+  } else {
+    resolveArrival();
+  }
+
+  // Retour arrière (cache du navigateur) : on repart d'un état propre
+  window.addEventListener('pageshow', (e) => {
+    if (!e.persisted) return;
+    gsap.killTweensOf([...allBands, veil, ...lines]);
+    html.classList.remove('is-transit');
+    reset();
+    setState(false);
+    nav.style.visibility = 'hidden';
+    busy = false;
+    lenis?.start();
+  });
+</script>

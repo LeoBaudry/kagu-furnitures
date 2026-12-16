@@ -1,0 +1,178 @@
+---
+import Base from '../layouts/Base.astro';
+import Fleur from '../components/Fleur.astro';
+import { lien, type Lang } from '../i18n';
+
+const { lang = 'fr' } = Astro.props as { lang?: Lang };
+const T = {
+  fr: {
+    titre: "L'esprit du tansu | Kagu",
+    accroche: "Pendant deux semaines, Kagu vous enferme une heure avec un tansu dont personne n'a encore trouvé tous les secrets.",
+    kagu: "Depuis dix ans, Kagu fait venir à Paris un mobilier japonais pensé pour durer, avec des lignes simples, des bois massifs et des meubles qui rendent service avant de se faire remarquer.",
+    principes: [
+      { nom: 'Minimalisme', texte: "Une ligne juste, pas d'ornement superflu. Le meuble laisse de la place à la pièce et à ceux qui l'habitent." },
+      { nom: 'Fonction', texte: "Chaque tiroir, chaque plateau a une raison d'être. Au Japon, un meuble se juge d'abord à l'usage qu'on en fait chaque jour." },
+      { nom: 'Durabilité', texte: "Bois massifs, assemblages sans clou, finitions qui se patinent. Nos meubles sont faits pour passer d'une génération à l'autre." },
+    ],
+    egLabel: "L'escape game", egTitre: 'Une heure pour ouvrir le tansu',
+    eg1: "Pour fêter ses dix ans, Kagu a caché ses secrets dans un tansu, ce meuble japonais dont les tiroirs dérobés et les doubles fonds protègent depuis des siècles ce qui compte vraiment.",
+    eg2: "L'escape game se joue en équipe de deux à huit joueurs, du 10 au 23 avril 2027 à Paris. Trois niveaux de difficulté permettent à chacun de trouver le tansu qui lui résiste juste assez.",
+    egLien: 'Lire la légende du tansu',
+    infosLabel: 'Infos pratiques', infos: ['Du 10 au 23 avril 2027', '35 place de la République, Paris', '900 tickets numérotés'],
+    infosTexte: "Chaque session dure une heure. Votre ticket, numéroté de 1 à 900, vous réserve un créneau précis et une place dans l'équipe qui affrontera le tansu.",
+    ctaTitre: 'Prêt à ouvrir le tansu ?', ctaTexte: "Choisissez un jour, un créneau et votre niveau. Il ne reste plus qu'à réunir votre équipe.",
+    reserver: 'Réserver une partie', cadeaux: 'Voir les cadeaux',
+  },
+  en: {
+    titre: 'The spirit of the tansu | Kagu',
+    accroche: 'For two weeks, Kagu locks you in for one hour with a tansu whose secrets no one has fully uncovered yet.',
+    kagu: 'For ten years, Kagu has been bringing Japanese furniture to Paris, made to last: simple lines, solid wood, and pieces that are useful before they are noticed.',
+    principes: [
+      { nom: 'Minimalism', texte: 'A precise line, no needless ornament. The furniture leaves room for the space and for the people who live in it.' },
+      { nom: 'Function', texte: 'Every drawer, every top has a reason to exist. In Japan, a piece of furniture is judged first by how it is used every day.' },
+      { nom: 'Durability', texte: 'Solid wood, joinery without nails, finishes that age gracefully. Our furniture is made to pass from one generation to the next.' },
+    ],
+    egLabel: 'The escape game', egTitre: 'One hour to open the tansu',
+    eg1: 'To celebrate its tenth anniversary, Kagu has hidden its secrets inside a tansu, the Japanese chest whose hidden drawers and false bottoms have guarded what truly matters for centuries.',
+    eg2: 'The escape game is played in teams of two to eight, from 10 to 23 April 2027 in Paris. Three difficulty levels let everyone find a tansu that resists just enough.',
+    egLien: 'Read the legend of the tansu',
+    infosLabel: 'Practical info', infos: ['10 to 23 April 2027', '35 place de la République, Paris', '900 numbered tickets'],
+    infosTexte: 'Each session lasts one hour. Your ticket, numbered from 1 to 900, books you a precise time slot and a place in the team that will take on the tansu.',
+    ctaTitre: 'Ready to open the tansu?', ctaTexte: 'Pick a day, a time slot and your level. All that is left is to gather your team.',
+    reserver: 'Book a game', cadeaux: 'See the rewards',
+  },
+  ja: {
+    titre: '箪笥の心 | Kagu',
+    accroche: '2週間限定。Kagu があなたを1時間、まだ誰も秘密を解き明かしていない箪笥とともに閉じ込めます。',
+    kagu: 'Kagu は10年にわたり、長く使える日本の家具をパリに届けてきました。簡素な線、無垢材、そして目立つより先に役に立つ家具です。',
+    principes: [
+      { nom: 'ミニマリズム', texte: '正確な線、余計な装飾はありません。家具は空間と、そこに暮らす人のために余白を残します。' },
+      { nom: '機能', texte: 'どの引き出しにも、どの天板にも理由があります。日本では、家具はまず毎日の使い方で評価されます。' },
+      { nom: '耐久性', texte: '無垢材、釘を使わない組み手、味わいを増す仕上げ。私たちの家具は世代を超えて受け継がれるために作られています。' },
+    ],
+    egLabel: '脱出ゲーム', egTitre: '箪笥を開ける1時間',
+    eg1: '10周年を記念して、Kagu は秘密を箪笥の中に隠しました。隠し引き出しと二重底で、何世紀にもわたり大切なものを守ってきた日本の家具です。',
+    eg2: '脱出ゲームは2〜8人のチームで、2027年4月10日から23日までパリで開催されます。3つの難易度から、ちょうどよい手応えの箪笥を選べます。',
+    egLien: '箪笥の伝説を読む',
+    infosLabel: '開催情報', infos: ['2027年4月10日〜23日', 'パリ、レピュブリック広場35番地', '番号入りチケット900枚'],
+    infosTexte: '各セッションは1時間です。1から900までの番号が入ったチケットで、決まった時間枠と、箪笥に挑むチームの一員としての席が確保されます。',
+    ctaTitre: '箪笥を開ける準備はできましたか？', ctaTexte: '日にち、時間枠、難易度を選んでください。あとはチームを集めるだけです。',
+    reserver: 'ゲームを予約する', cadeaux: '贈り物を見る',
+  },
+}[lang];
+---
+<Base title={T.titre} lang={lang}>
+  <!-- HERO : affiche rouge, grand lys en parallaxe, une phrase -->
+  <section id="hero" class="panel relative h-[140svh] bg-rouge text-paper" data-tone="rouge">
+    <div class="h-koi absolute right-[-20%] md:right-[5%] top-[6%] w-[80vw] md:w-[30vw]">
+      <img src="/images/fleur-lys-bouquet.webp" alt="" class="w-full h-auto mix-blend-soft-light opacity-40" fetchpriority="high" />
+    </div>
+
+    <div class="h-content relative h-svh flex items-center justify-center text-center px-5">
+      <p class="h-accroche max-w-[20ch] md:max-w-[24ch] text-[7.4vw] md:text-[3.3vw] font-medium leading-[1.12] tracking-[-.02em]">
+        {T.accroche}
+      </p>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- KAGU -->
+  <section class="panel relative min-h-[120svh] bg-fond text-texte px-5 md:px-10 pt-[22vh] pb-[18vh]" data-tone="fond">
+    <Fleur nom="amaryllis" class="right-[-35%] md:right-[-8%] top-[2%] w-[110%] md:w-[52%]" speed={-14} />
+    <div class="relative grid md:grid-cols-12 gap-8">
+      <p class="label md:col-span-3 self-start mt-3" data-lines>Kagu</p>
+      <div class="md:col-span-9">
+        <p class="text-[7.4vw] md:text-[3.8vw] leading-[1.12] tracking-[-.02em]" data-lines>
+          {T.kagu}
+        </p>
+        <ul class="mt-20 md:mt-28 border-t border-current/20">
+          {T.principes.map((p) => (
+            <li class="grid md:grid-cols-9 gap-4 md:gap-8 py-8 md:py-10 border-b border-current/20">
+              <h3 class="md:col-span-5 titre text-[11vw] md:text-[4.6vw]" data-chars>{p.nom}</h3>
+              <p class="md:col-span-4 max-w-sm text-lg leading-relaxed opacity-70 md:self-end" data-lines>{p.texte}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- L'ESCAPE GAME -->
+  <section class="panel relative min-h-[125svh] bg-alt text-alt-texte px-5 md:px-10 pt-[22vh] pb-[20vh]" data-tone="alt">
+    <Fleur nom="lys-bouquet" class="left-[30%] top-[-12%] w-[80%] md:w-[36%]" speed={12} />
+    <Fleur nom="lys-2" class="right-[-14%] md:right-[34%] bottom-[-10%] w-[55%] md:w-[20%]" speed={-12} />
+    <Fleur nom="petunia" class="right-[-26%] md:right-[2%] top-[14%] w-[80%] md:w-[30%]" speed={-8} />
+    <div class="relative grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-7">
+        <p class="label" data-lines>{T.egLabel}</p>
+        <h2 class="mt-8 titre text-[13vw] md:text-[7vw]" data-chars>{T.egTitre}</h2>
+        <p class="mt-10 max-w-2xl text-[5.4vw] md:text-[2vw] leading-[1.25] tracking-[-.01em]" data-lines>
+          {T.eg1}
+        </p>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed opacity-70" data-lines>
+          {T.eg2}
+        </p>
+        <a href={lien(lang, '/a-propos')} class="mt-12 inline-flex items-center gap-3 font-mono text-sm uppercase border-b border-current pb-1"><span data-roll>{T.egLien}</span></a>
+      </div>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- INFOS -->
+  <section class="panel relative min-h-[110svh] bg-rouge text-paper flex flex-col justify-center px-5 md:px-10 py-[20vh]" data-tone="rouge">
+    <Fleur nom="amaryllis" class="right-[-20%] md:right-[-4%] bottom-[-14%] w-[80%] md:w-[34%]" speed={14} />
+    <Fleur nom="lys-bouquet" class="left-[44%] bottom-[-22%] w-[46%] md:w-[18%]" speed={18} />
+    <div class="relative">
+      <p class="label" data-lines>{T.infosLabel}</p>
+      <div class="mt-10 md:mt-14 space-y-3 text-[8vw] md:text-[5.4vw] font-semibold leading-[1.02] tracking-[-.035em]">
+        {T.infos.map((i) => <p data-chars>{i}</p>)}
+      </div>
+      <p class="mt-12 max-w-lg text-lg leading-relaxed opacity-85" data-lines>
+        {T.infosTexte}
+      </p>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+
+  <!-- RÉSERVER -->
+  <section class="panel relative min-h-[110svh] bg-fond text-texte flex flex-col items-center justify-center px-5 md:px-10 py-[20vh] text-center" data-tone="fond">
+    <Fleur nom="amaryllis" class="right-[-20%] md:right-[0%] top-[36%] w-[64%] md:w-[26%]" speed={14} />
+    <p class="relative font-jp font-bold leading-none text-[34vw] md:text-[18vw] select-none" aria-hidden="true" data-chars>家具</p>
+    <h2 class="relative mt-6 titre text-[11vw] md:text-[6vw]" data-chars>{T.ctaTitre}</h2>
+    <p class="relative mx-auto mt-6 max-w-md text-lg leading-relaxed opacity-70" data-lines>
+      {T.ctaTexte}
+    </p>
+    <div class="relative mt-10 flex flex-wrap justify-center gap-4">
+      <a href={lien(lang, '/reserver')} class="inline-block bg-vert text-encre px-8 py-4 font-mono text-sm uppercase"><span data-roll>{T.reserver}</span></a>
+      <a href={lien(lang, '/cadeaux')} class="inline-block border border-current/40 px-8 py-4 font-mono text-sm uppercase"><span data-roll>{T.cadeaux}</span></a>
+    </div>
+    <div class="panel-dim" aria-hidden="true"></div>
+  </section>
+</Base>
+
+<script>
+  import { gsap, SplitText, reduce } from '../scripts/smooth';
+  import { arrival } from '../scripts/arrival';
+
+  if (!reduce) {
+    // La phrase remonte un peu plus vite que la page (le lys reste immobile)
+    gsap.to('.h-content', {
+      yPercent: -35, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
+    });
+
+    gsap.set('.h-accroche', { visibility: 'hidden' });
+    Promise.all([document.fonts.ready, arrival]).then(() => {
+      gsap.set('.h-accroche', { visibility: 'visible' });
+      // Japonais : pas de découpage en lignes (pas d'espaces), un seul masque
+      if (document.documentElement.lang === 'ja') {
+        gsap.fromTo('.h-accroche', { clipPath: 'inset(0% -5% 100% -5%)', y: 40 }, { clipPath: 'inset(0% -5% -15% -5%)', y: 0, duration: 1.4, ease: 'expo.out', delay: 0.25 });
+        return;
+      }
+      const accroche = SplitText.create('.h-accroche', { type: 'lines', mask: 'lines', linesClass: 'ln' });
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .from(accroche.lines, { yPercent: 115, duration: 1.3, stagger: 0.1 }, 0.25);
+    });
+  }
+</script>
